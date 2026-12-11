@@ -53,3 +53,7 @@ SOFTWARE.
 Ported to JavaScript and modified by the Fenek Kit authors (js/impact-model.js): Bass discrete
 step uses q*A/A_max; J-shift not included; DREAM j->k yield conversion added. Where they differ from
 that code, the formulas follow the textbook Bass (1969) and DREAM forms.
+
+The gallery/kenya-short-rains.html saved map and accompanying JSON contain curated author-derived
+results from CHIRPS, not the source rainfall dataset. The code licence does not relicense these data.
+The replay is reconstructed from selected saved outputs and is not independently verified here.
