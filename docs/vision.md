@@ -16,7 +16,7 @@ a claim that every illustrated workflow implements all three.
 alongside every observation; an EFFICIENT language model interprets. Paths: *goal-fidelity check:* source → System 1 typed observation → language model interprets → a small-model referee checks;
 *field extraction:* source → System 1 typed observation → language model interprets; no referee; *evidence support:* source → System 1 typed observation → language model interprets; no referee.
 The referee is kept for the goal-fidelity check as a design choice, not a finding: it is an advisory check recorded in the trace, with no demonstrated benefit so far. Its verdict is a recorded observation; code and the person decide, and a pass does not grant authority. In a targeted test it passed a case known to be wrong, it wrongly rejected some good results, and its scores are uncalibrated. Unknown stays unknown.
-Code applies only an authorised choice; otherwise one focused question goes to the person, and a hold stays pending without one. People retain substantive trade-offs. A design direction, not executed in the browser, not yet wired into the full system, and not a live demo claim.
+Code applies only an authorised choice; otherwise one focused question goes to the person, and a hold stays pending without one. People retain substantive trade-offs. A design direction, not executed in the browser and not a live demo claim. In the full system the referee is advisory where a route configures it. It does not gate release.
 
 **Small models plus code.** The aim is comparable useful outcomes with fewer unnecessary model calls and
 escalations. A small observation or deterministic check should earn its place by catching failures, improving

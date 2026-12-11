@@ -17,10 +17,10 @@ after a block is answer shopping. The record enforces it too: no hop may follow 
 **Every hop is recorded,** with its reason, so the cost and the path of every decision can be traced.
 
 **The tiers:** REASONING (the largest, most capable language model), WORKHORSE (a mid-size language model),
-EFFICIENT (a small, fast language model), DECISION (System 1, a small typed-decision model) and CODE (no model at
+EFFICIENT (a small, fast language model), TYPED INFERENCE (System 1, a small typed-inference model) and CODE (no model at
 all).
 
-**Currently runs on (December 2026).** This is a fact about the present build, not part of the design: REASONING runs on Claude Opus, WORKHORSE on Claude Sonnet, EFFICIENT on Claude Haiku; DECISION (System 1) runs on MD1.1, a small typed-decision model available publicly through OpenRouter. The design names roles, not models: each role has already been run on other models in testing, and any of them can be swapped.
+**Currently runs on (December 2026).** This is a fact about the present build, not part of the design: REASONING runs on Claude Opus, WORKHORSE on Claude Sonnet, EFFICIENT on Claude Haiku; TYPED INFERENCE (System 1) runs on MD1.1, a small typed-inference model available publicly through OpenRouter. The design names roles, not models: each role has already been run on other models in testing, and any of them can be swapped.
 
 In the
 recorded runs, System 1 observes at the outgoing-privacy and next-skill points and code acts on most of those

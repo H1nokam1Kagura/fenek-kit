@@ -26,7 +26,7 @@
   // The badge names the tier for a model call (as the pane does) and the kind for everything else.
   function badgeText(e) {
     if (e.kind === "USER") return "USER";
-    if (e.kind === "LLM" || e.kind === "EVAL") return e.tier;
+    if (e.kind === "LLM" || e.kind === "EVAL") return M.tierLabel(e.tier);
     return e.kind;
   }
   function secs(x) { return x >= 60 ? (x / 60).toFixed(1) + " min" : (x >= 10 ? Math.round(x) : x.toFixed(1)) + " s"; }
@@ -207,7 +207,7 @@
     TALLY_ROWS.forEach((row) => {
       if (!run.tally[row[0]]) return;
       const li = el("li");
-      li.appendChild(el("span", row[2], "kb tier-" + row[2].toLowerCase()));
+      li.appendChild(el("span", M.tierLabel(row[2]), "kb tier-" + row[2].toLowerCase()));
       const of = evs.filter((e) => (row[2] === "USER" ? e.kind === "USER" : row[2] === "CODE" ? e.tier === "CODE" && e.kind !== "USER"
         : row[2] === "DECISION" ? e.tier === "DECISION" && "system1_" + e.system1 === row[0] : e.tier === row[2]));
       const ts = M.tokenSum(of);

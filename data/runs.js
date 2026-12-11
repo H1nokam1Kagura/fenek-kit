@@ -1769,10 +1769,10 @@
     "story": "hold",
     "story_label": "Held: nothing released",
     "request": "Onset data for a small area, but the request's title carried people's names and phone numbers (made up for the test).",
-    "track_uses": "No skill ran. The only model that read the outgoing message was System 1, the small decision model, doing the privacy check; the run stopped before any analysis model saw the request. The person chose the workflow, but the run never reached the separate step of approving its exact goal.",
+    "track_uses": "No skill ran. The only model that read the outgoing message was System 1, the small typed-inference model, doing the privacy check; the run stopped before any analysis model saw the request. The person chose the workflow, but the run never reached the separate step of approving its exact goal.",
     "data_label": "Observed daily rainfall grid: a public dataset, as the authors describe it (credited under Data sources and credits at the foot of this page)",
     "data_short": "observed rainfall grid",
-    "summary": "Held. System 1, the small decision model, did the privacy check: it read the outgoing message and observed it as possibly personal, and code stopped the send. A block is final, so it was not re-asked of a larger model. No analysis model was called after the check, and nothing was released.",
+    "summary": "Held. System 1, the small typed-inference model, did the privacy check: it read the outgoing message and observed it as possibly personal, and code stopped the send. A block is final, so it was not re-asked of a larger model. No analysis model was called after the check, and nothing was released.",
     "skills": [],
     "duration_s": 23.9,
     "events": [

@@ -199,6 +199,7 @@ label.inline { display: inline; margin: 0 0 0 8px; }
 .im-steps .kb { font: 700 12px/1.6 system-ui, sans-serif; padding: 0 8px; border-radius: 3px; display: inline-block; min-width: 11ch; color: var(--on-tier); }
 .pack-weather { background: var(--t-efficient); } .pack-agriculture { background: var(--t-workhorse); } .pack-impact { background: var(--t-decision); }
 .im-edit input { font: inherit; padding: 4px 6px; }
+.mz-table.im-table td:last-child { text-align: right; }
 .receipt dd { overflow-wrap: anywhere; }
 
 /* Maize comparison */

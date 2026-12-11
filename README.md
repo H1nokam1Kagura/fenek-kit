@@ -13,8 +13,8 @@ Three pages:
   see which check stops it) **Unresolved** (unresolved is never a pass) and **The whole system** (a diagram of the full system). It ends with "Now watch a run".
 - **`examples.html`, worked examples, separate from the runs.** **Maize comparison** (does short- or
   long-duration maize meet a return target, on synthetic seasons), **Index cover and basis risk** (the same
-  seasons without and with a toy index payout) and **Toy economic impact** (a toy recipe on a synthetic economy
-  table). See [Maize example](#maize-example-synthetic) below.
+  seasons without and with a toy index payout) and **Toy economic impact** (a recipe chaining public methods on
+  openly licensed Kenya data: adoption, surplus, and an economy-wide step). See [Maize example](#maize-example-synthetic) below.
 
 About: Fenek Kit is a public, from-scratch illustration of Fenek. The implementation is private; an
 authorized evaluation snapshot (a curated export without history, not every internal component and not
@@ -109,7 +109,7 @@ Town-marker sources: [Kitale municipal board](https://kmcboard.transnzoia.go.ke/
   that exact goal in a separate step; the controller reads and runs the pack skills and replays them; and code,
   not a model, releases the result.
 - Pick **Privacy hold**: the request carried names and phone numbers (made up for the test). System 1, the small
-  decision model, did the privacy check: it read the outgoing message, observed it as possibly personal, and code
+  typed-inference model, did the privacy check: it read the outgoing message, observed it as possibly personal, and code
   stopped the send; a block is final, so nothing was re-asked, sent on or released. Four rows: no analysis model was
   called after the check.
 - Compare the four runs in "The four recorded runs side by side": code steps, System 1 observations code acted on
@@ -143,7 +143,7 @@ own records; a time marked `~` was inferred from the neighbouring records, becau
 its own. A pipeline model call's token count is its total input (cached input included) plus its output. The
 answer-check calls' records keep only uncached input tokens, so their total input is not recorded: the pane
 shows their output tokens only and says so. Tiers are roles, not models: REASONING (the largest language model), WORKHORSE (mid-size), EFFICIENT (small and
-fast), DECISION (System 1, a small typed-decision model) and CODE. What each role runs on today is stated in
+fast), TYPED INFERENCE (System 1, a small typed-inference model) and CODE. What each role runs on today is stated in
 [docs/roles/model-tiers.md](docs/roles/model-tiers.md) as a fact about the current build. Geospatial runs are not in the gallery: geo qualification used synthetic inputs with real computations, and
 this gallery shows only runs on real data.
 The narrative groups consecutive rows by the same actor in the same place into one step (the 49-row onset run is
@@ -164,14 +164,32 @@ names the concepts only, not how far each is implemented.
 
 ## Toy economic impact (illustrative)
 
-The **Toy economic impact** tab of `examples.html` runs a fixed toy recipe in your browser: the toy season's onset (Weather, shown as
-context only; it does not change the result), a hypothetical maize output change you supply within the demo's
-allowed range (a user-supplied injection, not an estimated yield response), and the textbook SAM multiplier,
-(I - A)^-1 over the endogenous accounts, on a small synthetic social accounting matrix (Impact). What is checked
-before the multiplier is calculated: the plan has exactly the recipe's three steps with exactly their argument
-keys, and the edit is a number inside the range; anything else is refused and becomes a drafted request. Every
-calculation leaves a receipt with its inputs, method, licence and result. Toy recipe on a synthetic economy table;
-not real economic results, not a recorded run and not a forecast.
+The **Toy economic impact** tab of `examples.html` runs a fixed four-step recipe in your browser, using Kenya's
+drought-tolerant hybrid maize as the example:
+
+1. **Agriculture, adoption:** a Bass diffusion path (Bass 1969), the discrete step with the imitation term on the
+   adopted share of eventual adopters.
+2. **Agriculture, cost shift:** the yield gain turned into a downward supply shift as a share of the price,
+   K = yield gain ÷ supply elasticity − cost change ÷ (1 + yield gain), as in Alston, Norton & Pardey (1995) and
+   the IFPRI DREAM manual (Wood, You & Baitx 2001), times adoption. A "unit-cost view", yield gain ÷ (1 + yield
+   gain), the fall in unit cost itself, is a labelled option.
+3. **Impact, who gains:** closed-economy producer and consumer surplus per year (linear curves, parallel shift)
+   and the present value of those gross gains, before any research or rollout costs: a teaching scenario, not a
+   net present value or programme valuation.
+4. **Impact, the wider economy:** the final year's gain spread through the 2019 Kenya macro social accounting
+   matrix (Thurlow 2021, CC BY 4.0) with fixed-price multipliers (Pyatt & Round 1979): producer surplus paid to
+   households (unconstrained), or the extra maize output as a supply-side change with crops supply-constrained
+   (semi-input-output, as in Haggblade, Hazell & Brown 1989). The two are alternatives, never added together.
+
+Defaults come from Willy et al. (2021, CC BY 4.0): output, the 42% yield gain, the 65% adoption ceiling, the 10%
+discount rate and the 20-year horizon. The Bass coefficients, both elasticities and the maize price have no open
+source and are labelled on the page as assumptions. Every input has a range; the plan must have exactly the
+recipe's four steps with exactly their argument keys, and each value inside its range; inputs that together give a
+peak supply shift K above 0.5 or a peak price fall above 30% are refused too; anything refused becomes a drafted
+request. Every calculation leaves a receipt with its inputs, method, assumptions, licence and
+result. Parts of steps 1 to 3 are ported from CREAMpy (MIT; see [NOTICE](NOTICE)). It is an illustration built from
+public methods and data: not the private model, not a recorded run and not a forecast. Full citations are on the
+page under "Sources and credits".
 
 ## Who decides
 
@@ -203,6 +221,7 @@ goal, bound to a fingerprint (in this demo that approval is simulated: you choos
 | `js/live.js` | Optional Live mode through OpenRouter. |
 | `js/principles.js` | The principle texts shown in the side panel (kept in step with `docs/principles.md` by a test). |
 | `data/maize-synthetic.js`, `js/maize-model.js`, `js/maize.js` | The maize example: its synthetic seasons, its arithmetic (GDD, maturity, the screen, seasonal finance, index cover) and its two tabs. |
+| `data/sam-kenya-2019.js`, `js/impact-model.js`, `js/impact.js` | The toy economic impact example: the Kenya 2019 macro SAM, the recipe and its four stages, and its tab. |
 | `tools/maize-scenarios.js` | The maize scenario matrix from the command line; plain Node, prints to standard output. |
 | `tests/run.js`, `tests/fake-dom.js` | The test suite, and the small fake DOM it loads the page in: no dependencies, no network. |
 | `docs/` | One page per role, the principles, and an overview. |
@@ -213,7 +232,8 @@ goal, bound to a fingerprint (in this demo that approval is simulated: you choos
 drawn in a box of the diagram, no forbidden field or giveaway is published, the declared tally matches the rows,
 escalations reach the right tier, a final block is never escalated and nothing is released after it; this says
 nothing about the runs' original provenance), checks the maize example's arithmetic against its own recorded
-results and a hand reconstruction of one season, loads each page in a small fake DOM to check that the maize tab
+results and a hand reconstruction of one season, checks each stage of the toy economic impact recipe against
+worked numbers (Bass path, K, surplus, NPV, unconstrained and supply-constrained SAM multipliers), loads each page in a small fake DOM to check that the maize tab
 opens first on the examples page with its disclosures, that its stated pass rule is the model's rule, that its bad
 inputs are refused and Reset restores them and that it makes no network call; checks that the run page's
 narrative uses only recorded text, covers every row once and never scrolls on a step; then checks each tab's disclosure,
@@ -272,19 +292,19 @@ That is a decision for the owner, with costs and abuse controls to settle first.
 
 ## Licence
 
-The code is licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+The code is licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). `js/impact-model.js`
+includes code ported from CREAMpy v1.0.0, MIT License; its copyright and permission notice are in NOTICE.
 
-**The code licence does not cover any data.** The original synthetic datasets invented for this demo (the first
-three rows below) are dedicated to the public domain under
+**The code licence does not cover any data.** The original synthetic datasets invented for this demo (the two
+rows below) are dedicated to the public domain under
 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/): you may copy, change and reuse them
 for any purpose without asking or attributing. Third-party sources keep their own licences, listed separately
 below; CC0 here covers none of them.
 
 | Data | Where it appears | Licence | Attribution |
 |---|---|---|---|
-| Toy rainfall season | `js/engine.js` (the pre-read's Checks tab, and the toy economic impact's onset step) | Original synthetic data: CC0 1.0 | none needed |
+| Toy rainfall season | `js/engine.js` (the pre-read's Checks tab) | Original synthetic data: CC0 1.0 | none needed |
 | Synthetic maize seasons | `data/maize-synthetic.js` (maize and index cover tabs, and `tools/maize-scenarios.js`) | Original synthetic data: CC0 1.0. County names are real; the town-marker coordinates are rounded public facts from the sources listed under the maize example, not part of the invented data | none needed |
-| Synthetic social accounting matrix | `data/sam-synthetic.js` (toy economic impact tab) | Original synthetic data: CC0 1.0 | none needed |
 
 Third-party data sources, each under its own licence:
 
@@ -293,6 +313,8 @@ Third-party data sources, each under its own licence:
 | CHIRPS daily rainfall | inputs of the rainfall onset, dry-spell and privacy-hold runs; the replay holds only released results derived from it | Public domain: the producers waived copyright (CC0) | Climate Hazards Center, UC Santa Barbara. Funk, C. et al. (2015), *Scientific Data* 2, 150066, doi:10.1038/sdata.2015.66 |
 | ECMWF open data, IFS ensemble forecast | input of the heat-stress run | CC BY 4.0, with the [ECMWF terms of use](https://apps.ecmwf.int/datasets/licences/general/) ([open data](https://www.ecmwf.int/en/forecasts/datasets/open-data)) | European Centre for Medium-Range Weather Forecasts (ECMWF), doi:10.21957/open-data |
 | Gridded Livestock of the World (GLW3), cattle 2010 | input of the heat-stress run | CC0 1.0 | Gilbert, M. et al., Harvard Dataverse, doi:10.7910/DVN/GIVQ75; Gilbert, M. et al. (2018), *Scientific Data* 5, 180227, doi:10.1038/sdata.2018.227 |
+| Kenya 2019 macro social accounting matrix | `data/sam-kenya-2019.js` (toy economic impact tab) | CC BY 4.0. Changed: values re-entered by hand, each cell placed so rows and columns match the printed totals to within 1 KSh bn (the printed table's own rounding) | Thurlow, J. (2021), *2019 Social Accounting Matrix for Kenya: A Nexus Project SAM*, Data Paper, IFPRI, Table 10, doi:10.2499/p15738coll2.134819 (the detailed SAM: IFPRI (2021), Harvard Dataverse, V1, doi:10.7910/DVN/ALUXSI) |
+| Kenya maize values: output, yield gain, adoption ceiling, discount rate, horizon, exchange rate | `js/impact-model.js` (toy economic impact tab defaults) | CC BY 4.0 | Willy, D. K. et al. (2021), Economic impact of DroughtTEGO hybrid maize in Kenya, *Journal of Development and Agricultural Economics* 13(3): 215-226, doi:10.5897/JDAE2021.1274 |
 
 The replayed runs ship no source data: only timings, roles, outcomes and the released numbers shown for
 tracing, which are results computed from the sources above.

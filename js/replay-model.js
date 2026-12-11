@@ -31,11 +31,15 @@
 
   const KINDS = ["USER", "LLM", "CODE", "TEST", "SKILL", "EVAL"];
   const TIERS = ["REASONING", "WORKHORSE", "EFFICIENT", "DECISION", "CODE"];
+  // Display names: the data key DECISION is shown to readers as TYPED INFERENCE (typed probabilistic inference,
+  // not decision optimization). The key itself stays as recorded in the run data.
+  const TIER_LABEL = { DECISION: "TYPED INFERENCE" };
+  function tierLabel(t) { return TIER_LABEL[t] || t; }
   const TIER_NOTE = {
     REASONING: "the largest, most capable language model role",
     WORKHORSE: "a mid-size language model role that does most of the work",
     EFFICIENT: "a small, fast language model role",
-    DECISION: "System 1, a small decision model: it observes, code decides",
+    DECISION: "System 1, a small typed-inference model: it observes, code decides",
     CODE: "ordinary code, no model",
   };
   const STORIES = ["clean", "escalation", "hold"];
@@ -47,7 +51,7 @@
   const KIND_WORDS = { TEST: "Code check", SKILL: "Calculation", CODE: "Code" };
   function badge(e) {
     if (e.kind === "USER") return "Person";
-    if (e.kind === "EVAL") return e.tier === "CODE" ? "Answer check · code" : "Answer check · " + e.tier + " model";
+    if (e.kind === "EVAL") return e.tier === "CODE" ? "Answer check · code" : "Answer check · " + tierLabel(e.tier) + " model";
     if (e.kind === "LLM") return e.tier === "DECISION" ? "System 1" : e.tier + " model";
     return KIND_WORDS[e.kind] || e.kind;
   }
@@ -219,7 +223,7 @@
     run: "rain-onset-map",
     steps: [
       { find: (e) => e.box === "privacy" && e.tier === "DECISION",
-        caption: "A person chose the workflow. Code checked the source data; then System 1, the small classification model, read each outgoing message for personal information before any analysis model saw it, and code acted on that observation." },
+        caption: "A person chose the workflow. Code checked the source data; then System 1, the small typed-inference model, read each outgoing message for personal information before any analysis model saw it, and code acted on that observation." },
       { find: (e) => e.box === "router" && e.system1 === "escalated",
         caption: "Three goal compilers read the request apart, code required identical goals, and a planner proposed the steps. Here System 1 was unsure of the next skill, so code deferred that one step to an EFFICIENT model; the goal carried on." },
       { find: (e) => e.box === "authorize",
@@ -254,7 +258,7 @@
     return st;
   }
   function actorWords(e) {
-    return e.kind === "USER" ? "the person" : e.tier === "DECISION" ? "the small classification model (System 1)" : e.tier === "CODE" ? "code" : "the " + e.tier + " model";
+    return e.kind === "USER" ? "the person" : e.tier === "DECISION" ? "the small typed-inference model (System 1)" : e.tier === "CODE" ? "code" : "the " + e.tier + " model";
   }
   function counted(list) {
     const seen = new Map();
@@ -383,6 +387,6 @@
     return String(m).padStart(2, "0") + ":" + r.toFixed(1).padStart(4, "0");
   }
 
-  return { BOXES, BOX_IDS, KINDS, TIERS, TIER_NOTE, STORIES, RUN_KEYS, EVENT_KEYS, CHAIN, TOUR, tourIndex, badge, tally, handoffs, validateRun, privacyOutcome, fmtTime,
+  return { BOXES, BOX_IDS, KINDS, TIERS, TIER_NOTE, TIER_LABEL, tierLabel, STORIES, RUN_KEYS, EVENT_KEYS, CHAIN, TOUR, tourIndex, badge, tally, handoffs, validateRun, privacyOutcome, fmtTime,
     CHECKS, PASS_OUTCOMES, checkStatus, finalChecks, tokenText, tokenSum, STAGES, STAGE_OF_BOX, beats, stageAt, narrate };
 });

@@ -3,8 +3,8 @@ Copyright 2026 H1nokam1Kagura
 
 The code in this repository is licensed under the Apache License, Version 2.0 (LICENSE).
 
-This repository contains no third-party code and has no runtime or test dependencies beyond a web browser
-and, for the tests, Node.js.
+This repository has no runtime or test dependencies beyond a web browser and, for the tests, Node.js. It contains
+one piece of third-party-derived code, CREAMpy (below); otherwise the code is original.
 
 The Apache License covers the code only, not data.
 
@@ -13,10 +13,43 @@ Original synthetic data, invented for this demo, dedicated to the public domain 
 - Toy rainfall season (js/engine.js).
 - Synthetic maize seasons (data/maize-synthetic.js). County names are real; the rounded town-marker coordinates
   are public facts from the sources named in README.md, not part of the invented data.
-- Synthetic social accounting matrix (data/sam-synthetic.js).
 
 Third-party data sources, each under its own licence (CC0 above covers none of them):
 - CHIRPS daily rainfall (Climate Hazards Center, UC Santa Barbara): public domain (CC0 waiver); Funk, C. et al. (2015), Scientific Data 2, 150066, doi:10.1038/sdata.2015.66.
 - ECMWF open data, IFS ensemble forecast (ECMWF): CC BY 4.0, doi:10.21957/open-data.
 - Gridded Livestock of the World (GLW3), cattle 2010 (Gilbert, M. et al.): CC0 1.0, doi:10.7910/DVN/GIVQ75.
+- Kenya 2019 macro social accounting matrix (data/sam-kenya-2019.js): CC BY 4.0; Thurlow, J. (2021), 2019 Social Accounting Matrix for Kenya: A Nexus Project SAM, Data Paper, Washington, DC: IFPRI, Table 10, doi:10.2499/p15738coll2.134819. Changes: values re-entered by hand, each cell placed so rows and columns match the printed totals to within 1 KSh bn (the printed table's own rounding). The detailed SAM it summarises: IFPRI (2021), 2019 Social Accounting Matrix for Kenya, Harvard Dataverse, V1, doi:10.7910/DVN/ALUXSI, CC BY 4.0.
+- Kenya maize values (js/impact-model.js: output, yield gain, adoption ceiling, discount rate, horizon, exchange rate): CC BY 4.0; Willy, D. K. et al. (2021), Economic impact of DroughtTEGO hybrid maize in Kenya, Journal of Development and Agricultural Economics 13(3): 215-226, doi:10.5897/JDAE2021.1274.
 The recorded runs in data/runs.js contain no source data, only results derived from these sources.
+
+Third-party code:
+
+This product includes software derived from CREAMpy
+(https://github.com/H1nokam1Kagura/CREAMpy), version 1.0.0 (CITATION.cff; commit 8894a2b),
+Copyright (c) 2026 Neil Hausmann, licensed under the MIT License:
+
+MIT License
+
+Copyright (c) 2026 Neil Hausmann
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Ported to JavaScript and modified by the Fenek Kit authors (js/impact-model.js): Bass discrete
+step uses q*A/A_max; J-shift not included; DREAM j->k yield conversion added. Where they differ from
+that code, the formulas follow the textbook Bass (1969) and DREAM forms.

@@ -37,9 +37,11 @@ of flooding. The index can pay without a crop loss or fail to pay despite a loss
 cross-pack example; it does not claim a calibrated insurance product, a validated yield model or a deployed
 maize workflow. Any illustrative county parameters must be distinguished from measured historical data.
 
-The Impact tab combines a toy onset calculation, a user-specified maize scenario and a synthetic SAM
-multiplier calculation. The onset is context: it does not drive a weather-to-yield calculation. The user
-supplies the output-change assumption. No real-economy forecast is implied.
+The toy economic impact tab combines Agriculture and Impact: Agriculture traces adoption of a
+higher-yielding maize variety and turns its yield gain into a downward supply shift; Impact splits the gain
+between producers and consumers, discounts it, and spreads it through a public social accounting matrix
+for Kenya, with and without a supply constraint. It uses public methods and openly licensed data only,
+with the unsourced values labelled as assumptions. No real-economy forecast is implied.
 
 ---
 Fenek Kit v0.1.0. See [MIRROR.md](../MIRROR.md).

@@ -13,7 +13,7 @@
   <header class="top">
     <div>
       <h1>Fenek Kit: worked examples</h1>
-      <p class="sub">Calculations on synthetic data, separate from the recorded runs; one point per tab. <a href="index.html">Back to the pre-read</a> · <a href="runs.html">Watch a recorded run</a></p>
+      <p class="sub">Calculations on synthetic and openly licensed public data, separate from the recorded runs; one point per tab. <a href="index.html">Back to the pre-read</a> · <a href="runs.html">Watch a recorded run</a></p>
     </div>
   </header>
 
@@ -128,39 +128,76 @@
 
   <div id="tab-impact" role="tabpanel" aria-labelledby="tabbtn-impact" hidden>
     <main class="impact">
-      <h2 class="task-h">What does a toy economy model calculate from an assumed extra demand for maize?</h2>
-      <p class="mode-label" role="note">Toy recipe on a synthetic economy table; not real economic results</p>
+      <h2 class="task-h">If farmers adopt a higher-yielding maize variety, who gains, and how does it spread through Kenya's economy?</h2>
+      <p class="mode-label" role="note">An illustration built from public methods and openly licensed data: not the private model and not a forecast</p>
       <p id="im-label" class="help"></p>
-      <p>You enter an assumed extra demand for maize (an injection into the maize account, not an estimated planting or yield effect); a fixed recipe spreads it through a social accounting matrix (SAM: a table of
-        transactions between economic accounts) to output and household income. The plan is checked before anything
-        runs: a value outside the allowed range is refused and becomes a drafted request instead of a calculation. This
-        tab does not use the maize comparison's results.</p>
+      <p>A fixed recipe chains four published methods, using Kenya's drought-tolerant hybrid maize as the example. You can
+        change the inputs below; the plan is checked before anything runs, and a value outside its allowed range is
+        refused and becomes a drafted request instead of a calculation. Values marked as assumptions have no open source
+        and are not estimates. This tab does not use the maize comparison's results.</p>
+      <ol class="im-stages">
+        <li><strong>Adoption.</strong> Farmers take up the variety slowly at first, then faster as neighbours adopt, until
+          a ceiling is reached (the Bass diffusion curve).</li>
+        <li><strong>Cost shift.</strong> A higher yield from the same inputs shifts the supply curve down. The yield gain
+          is turned into a proportional supply shift (K, a share of the price) and scaled by the share of area that has
+          adopted.</li>
+        <li><strong>Who gains.</strong> Cheaper production lowers the maize price (by about 18% by the final year at the
+          defaults) and raises output. Consumers gain from the lower price and producers from the lower cost; each year's
+          gain is discounted to a present value of gross gains, before any research or rollout costs. It is a teaching
+          scenario, not a programme valuation. The economy is treated as closed: no maize is traded abroad.</li>
+        <li><strong>The wider economy.</strong> The final year's gain is spread through Kenya's 2019 social accounting matrix
+          (a table of payments between parts of the economy), two ways: producer gains paid to households and spent
+          (unconstrained), or the extra maize output as a supply-side change with crop supply fixed (supply-constrained).
+          They are alternatives, never added together. Neither carries the consumers' gain, and the supply-constrained
+          view shows extra crop as exportable or stocked, which the closed economy of stage 3 rules out: both views are
+          partial.</li>
+      </ol>
       <p id="im-title" class="help"></p>
       <ol id="im-steps" class="im-steps"></ol>
-      <p class="help" id="im-assumption"></p>
+      <p class="help" id="im-fixed"></p>
       <p class="help">SAM used: <span id="im-sam"></span></p>
-      <div class="im-edit">
-        <label for="im-edit" id="im-edit-label"></label>
-        <input id="im-edit" type="text" inputmode="decimal" aria-describedby="im-edit-range" size="6">
-        <button type="button" id="im-run" class="primary-inline">Validate and run</button>
-        <p id="im-edit-range" class="help"></p>
-      </div>
+      <form id="im-edits" class="mz-grid mz-grid3 im-edit" novalidate></form>
+      <p id="im-edit-range" class="help">Each input has the demo's allowed range (an illustration, not a validated range). Try a value outside it.
+        Inputs that are each in range can still combine into a shift too large for these formulas: a peak supply shift K
+        above 0.5, or a peak maize price fall above 30%, is refused in the same way.</p>
+      <button type="button" id="im-run" class="primary-inline">Validate and run</button>
+      <button type="button" id="im-reset">Reset to the defaults</button>
       <div id="im-out" aria-live="polite"></div>
+      <section id="im-credits" class="credits" aria-labelledby="im-credits-h">
+        <h3 id="im-credits-h">Sources and credits</h3>
+        <p>Data (openly licensed, used as published, except where a change is stated):</p>
+        <ul>
+          <li>Willy, D. K., Macharia, I., Marechera, G., Muinga, G., Mugo, S., Rotich, R., Oniang'o, R. K., Karanja, J., Obunyali, C. O. &amp; Oikeh, S. O. (2021). Economic impact of DroughtTEGO hybrid maize in Kenya. Journal of Development and Agricultural Economics 13(3): 215-226. doi:10.5897/JDAE2021.1274. Licence: CC BY 4.0. Used: maize output 3,688,500 tonnes (2017 average), the 42% yield gain, the 65% adoption ceiling, the 10% discount rate, the 20-year horizon and 102 KSh per USD. The paper assumes a small open economy (all gains to producers) and reports a net present value, net of costs, of about USD 2.12 billion; it is quoted for scale only, not as a check of this illustration, whose present value is gross, closed-economy and before any costs.</li>
+          <li>Thurlow, J. (2021). 2019 Social Accounting Matrix for Kenya: A Nexus Project SAM. Data Paper. Washington, DC: International Food Policy Research Institute (IFPRI). doi:10.2499/p15738coll2.134819. Licence: CC BY 4.0. Used: the macro SAM in Table 10, re-entered by hand (each cell placed so rows and columns match the printed totals to within 1 KSh bn, the printed table's own rounding), and crops' 30.3% share of GDP (Table 11), used to split a crop account out of activities. The detailed SAM it summarises: IFPRI (2021), 2019 Social Accounting Matrix for Kenya, Harvard Dataverse, V1, doi:10.7910/DVN/ALUXSI, CC BY 4.0.</li>
+        </ul>
+        <p>Methods (cited; no text or data copied from them):</p>
+        <ul>
+          <li>Bass, F. M. (1969). A new product growth for model consumer durables. Management Science 15(5): 215-227. doi:10.1287/mnsc.15.5.215. Publisher copyright.</li>
+          <li>Alston, J. M., Norton, G. W. &amp; Pardey, P. G. (1995). Science under Scarcity: Principles and Practice for Agricultural Research Evaluation and Priority Setting. Ithaca, NY: Cornell University Press. All rights reserved.</li>
+          <li>Wood, S., You, L. &amp; Baitx, W. (2001). DREAM User Manual, DREAM Version 3. Washington, DC: International Food Policy Research Institute (IFPRI). hdl:10568/155755. The IFPRI DREAM method for research benefits; no licence stated.</li>
+          <li>Pyatt, G. &amp; Round, J. I. (1979). Accounting and fixed price multipliers in a social accounting matrix framework. Economic Journal 89(356): 850-873. doi:10.2307/2231503. Publisher copyright.</li>
+          <li>Breisinger, C., Thomas, M. &amp; Thurlow, J. (2009). Social Accounting Matrices and Multiplier Analysis: An Introduction with Exercises. Food Security in Practice Technical Guide 5. Washington, DC: IFPRI. doi:10.2499/9780896297838fsp5. Licence not stated.</li>
+          <li>Haggblade, S., Hazell, P. &amp; Brown, J. (1989). Farm-nonfarm linkages in rural sub-Saharan Africa. World Development 17(8): 1173-1201. doi:10.1016/0305-750X(89)90232-5. Publisher copyright. Supply-constrained multipliers.</li>
+          <li>Subramanian, S. &amp; Sadoulet, E. (1990). The transmission of production fluctuations and technical change in a village economy: a social accounting matrix approach. Economic Development and Cultural Change 39(1): 131-173. doi:10.1086/451857. Publisher copyright.</li>
+        </ul>
+        <p>Code: parts of the adoption, cost-shift and surplus stages are ported to JavaScript from CREAMpy (Hausmann, N. (2026). CREAMpy: Bass diffusion + DREAM closed-economy welfare model, Python implementation, version 1.0.0 (CITATION.cff; commit 8894a2b); GitHub H1nokam1Kagura/CREAMpy), MIT License, Copyright (c) 2026 Neil Hausmann, and modified: the Bass step's imitation term uses the adopted share of eventual adopters, the J-shift option is left out, and the DREAM yield-to-supply-shift conversion is added. Where they differ from that code, the formulas here follow the textbook Bass (1969) and DREAM forms. The full MIT notice is in the NOTICE file.</p>
+        <p>Assumptions, not sourced: Bass p 0.03 and q 0.38 are widely quoted as the average coefficients in Sultan, F., Farley, J. U. &amp; Lehmann, D. R. (1990), A meta-analysis of applications of diffusion models, Journal of Marketing Research 27(1): 70-77; they were not checked against the paper and are not estimates for maize in Kenya. The supply elasticity (1.0) and demand elasticity (0.5) are teaching values: no openly licensed Kenya estimate was found. The maize price (35,000 KSh per tonne) is illustrative, not a market price.</p>
+      </section>
     </main>
   </div>
 
   <section id="data-credits" class="credits" aria-labelledby="data-credits-h">
     <h2 id="data-credits-h">Data sources and credits</h2>
-    <p>The seasons, weather, yields, prices and the social accounting matrix on this page are invented (CC0 1.0). County names are real, and each county's map marker is a rounded public town location, from: Kitale municipal board (kmcboard.transnzoia.go.ke); the UN Group of Experts on Geographical Names (UNGEGN) city entry for Nakuru (ungegn.un.org); a place record for Machakos (University of North Texas Libraries, linked to GeoNames).</p>
+    <p>The seasons, weather, yields, prices and costs of the maize comparison and index cover tabs are invented (CC0 1.0). The toy economic impact tab uses openly licensed public data, credited in that tab under Sources and credits. County names are real, and each county's map marker is a rounded public town location, from: Kitale municipal board (kmcboard.transnzoia.go.ke); the UN Group of Experts on Geographical Names (UNGEGN) city entry for Nakuru (ungegn.un.org); a place record for Machakos (University of North Texas Libraries, linked to GeoNames).</p>
   </section>
 
   <footer class="foot">
-    <p>These examples compute on synthetic data in your browser; they do not run the engine and are not advice. <a href="index.html">Back to the pre-read</a> · <a href="MIRROR.md">About the full system</a>. Apache License 2.0.</p>
+    <p>These examples compute in your browser on synthetic data and, in the toy economic impact tab, openly licensed public data; they do not run the engine and are not advice. <a href="index.html">Back to the pre-read</a> · <a href="MIRROR.md">About the full system</a>. Apache License 2.0.</p>
   </footer>
 
   <script src="js/tabs.js"></script>
   <script src="js/engine.js"></script>
-  <script src="data/sam-synthetic.js"></script>
+  <script src="data/sam-kenya-2019.js"></script>
   <script src="js/impact-model.js"></script>
   <script src="js/impact.js"></script>
   <script src="data/maize-synthetic.js"></script>

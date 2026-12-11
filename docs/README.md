@@ -17,7 +17,7 @@ the what-if model replies, which can fall back to labelled scripted replies. Sys
 flowchart TB
   H[Human: asks, authorizes] --> C
   A[Agents: compilers, planner, reviewer, verifier] <--> C
-  T[Model tiers: EFFICIENT, WORKHORSE, REASONING, DECISION] --- A
+  T[Model tiers: EFFICIENT, WORKHORSE, REASONING, TYPED INFERENCE] --- A
   S1[System 1: observes; code acts] <--> C
   C[Controller: deterministic code<br/>stage order, gates, fingerprint, replay, release] --> K[Scientific skill]
   G[Grader and simulator] -.checks.-> C
@@ -35,6 +35,7 @@ flowchart TB
 | Grader and simulator | [roles/grader-simulator.md](roles/grader-simulator.md) | Injects faults and checks the outcome, independently of the engine. |
 
 The [design principles](principles.md) tie the parts together; each one is linked to the demo step that shows it.
+The whole-system diagram on the pre-read's sixth tab is explained box by box in [how-it-works.md](how-it-works.md).
 
 ## Packs
 
@@ -58,7 +59,8 @@ code stops the send, so nothing is sent or released) and a livestock heat-stress
 code defers that step to a WORKHORSE model). The pane displays the supplied records; it does not rerun the models or recompute the original science. The public files alone do not independently establish historical provenance. Beyond the parts above, the records describe
 more checks: the outgoing privacy check before every model call, the scope check, the next-skill choice, and
 after release an answer check that ties each number and claim in the drafted answer to the released result (watch
-only: it records, it does not change the answer).
+only in these runs: it records, it does not change the answer; the full system can set a route to block a
+mismatched answer instead).
 
 ## Reading the evidence and uncertainty
 
@@ -85,7 +87,7 @@ observation:
 | **Field extraction** | source → System 1 typed observation → an EFFICIENT language model interprets; no referee |
 | **Evidence support** | source → System 1 typed observation → an EFFICIENT language model interprets; no referee |
 
-These paths are selected, not implemented: they are not executed in the browser, and the authors report they are not yet wired into the full system either. Across all three, unknown stays unknown, the person keeps
+These paths are selected designs: they are not executed in the browser. In the full system the authors report the goal-fidelity check runs where a route configures it, as an advisory step. It does not gate release. Across all three, unknown stays unknown, the person keeps
 authority, and code applies only an authorised choice; an unresolved choice returns to the person with one
 focused question. An explicit hold or not-now response remains pending without another question. Model
 agreement does not substitute for the person's authorization.
@@ -110,7 +112,7 @@ deterministic calculations; it does not run System 1, a language model or a refe
 - One task, one toy skill, two invented districts, a 70-day synthetic season.
 - Model replies are scripted unless you switch on Live mode.
 - The planner climbs three labelled tiers; the recorded runs show the full set: REASONING, WORKHORSE, EFFICIENT,
-  DECISION (System 1) and CODE.
+  TYPED INFERENCE (System 1) and CODE.
 - Fingerprints and bindings are real SHA-256 hashes, but this browser toy has no checkpoints, no resume, no child
   processes and no metering. The authors report that the full system supports resume and reuse of eligible completed work.
 

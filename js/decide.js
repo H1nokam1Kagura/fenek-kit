@@ -13,7 +13,7 @@
   const RUNGS = [
     { id: "code", who: "Code", tier: "tier-code", q: "Is the input typed and the rule exact?",
       why: "Code decides it, and stays the final arbiter wherever an exact rule applies." },
-    { id: "system1", who: "System 1, a small decision model, observes; code acts", tier: "tier-decision",
+    { id: "system1", who: "System 1, a small typed-inference model, observes; code acts", tier: "tier-decision",
       q: "Is it short free text, from a person or a model, mapped to a small closed set, and asked often?",
       why: "System 1 returns a typed observation; code applies the policy, and defers the step when System 1 is unsure." },
     { id: "model", who: "A language model, the smallest that is enough", tier: "tier-efficient",

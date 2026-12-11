@@ -32,7 +32,7 @@
       <p class="task-sub">People authorize preferences, spending and irreversible actions. Within an authorized workflow, code executes rules; models provide interpretations or classifications.</p>
       <p class="mode-label" role="note">Illustrative teaching ladder: fixed examples, not a live router; nothing in this tab calls a model</p>
       <p>Pick a task. The questions run in order and the first "yes" says who handles it: code for anything typed with an exact rule;
-        a small classification model (System 1) for a short, frequent closed choice over free text, where it observes and code acts;
+        a small typed-inference model (System 1) for a short, frequent closed choice over free text, where it observes and code acts;
         a larger language model, the smallest that is enough, for open-ended language. No model authorizes anything.</p>
       <h3 id="decide-pick-h">Who handles this task?</h3>
       <div id="decide-app"></div>
@@ -44,8 +44,8 @@
       <p class="task-sub">A run uses models of different sizes (model capability levels, called tiers). The aim is to give each step to the smallest model that is enough. People authorize the goal, spending and irreversible actions; code enforces those permissions and the rules; no model authorizes anything.</p>
       <p class="mode-label" role="note">The actor badges used on the run page; no model is called here</p>
       <ul id="tiers-list" class="p-legend pr-tiers"></ul>
-      <p>When the small classification model (System 1) is unsure, code defers that one step to a larger model and the run carries on. When it observes possibly personal information in an outgoing message, code stops the send, and that block is final.</p>
-      <p class="help">The tiers are roles, not particular models. As of December 2026 the authors report that, in the full system, REASONING runs on Claude Opus, WORKHORSE on Claude Sonnet, EFFICIENT on Claude Haiku, and System 1 on MD1.1, a small typed-decision model available publicly through OpenRouter; each role has been run on other models in testing and can be swapped. In this page's optional Live mode, every simulated role uses the one model you pick.</p>
+      <p>When the small typed-inference model (System 1) is unsure, code defers that one step to a larger model and the run carries on. When it observes possibly personal information in an outgoing message, code stops the send, and that block is final.</p>
+      <p class="help">The tiers are roles, not particular models. As of December 2026 the authors report that, in the full system, REASONING runs on Claude Opus, WORKHORSE on Claude Sonnet, EFFICIENT on Claude Haiku, and System 1 on MD1.1, a small typed-inference model available publicly through OpenRouter; each role has been run on other models in testing and can be swapped. In this page's optional Live mode, every simulated role uses the one model you pick.</p>
     </main>
   </div>
   <div id="tab-approval" role="tabpanel" aria-labelledby="tabbtn-approval" hidden>
@@ -96,7 +96,7 @@
         <label for="tier">Model capability level (tier) the planner starts on, simulated</label>
         <select id="tier"></select>
 
-        <label for="system1">Small classification model (System 1) at the verification step</label>
+        <label for="system1">Small typed-inference model (System 1) at the verification step</label>
         <select id="system1">
           <option value="confident">Confident (code acts on it)</option>
           <option value="unsure">Unsure (code defers the step to the verifier)</option>
@@ -220,18 +220,18 @@
         <li><strong>Failed (✗):</strong> the record shows the check stopped the run.</li>
         <li><strong>Unresolved (?):</strong> the evidence is missing or not recognised. It is never counted as passed, and it stops the run before release.</li>
       </ul>
-      <p>Two kinds of step are not required checks. When the small classification model (System 1) is unsure or unavailable, its observation is not a pass: code hands that step to a larger model's check instead. And the answer checks at the end of a recorded run are advisory: they record whether the written answer matches the result, but do not change the answer or the release. A held run releases nothing.</p>
+      <p>Two kinds of step are not required checks. When the small typed-inference model (System 1) is unsure or unavailable, its observation is not a pass: code hands that step to a larger model's check instead. And the answer checks at the end of a recorded run are advisory: they record whether the written answer matches the result, but do not change the answer or the release. (The full system can set a route to block a mismatched answer instead; none of the recorded runs did.) A held run releases nothing.</p>
     </main>
   </div>
 
   <div id="tab-system" role="tabpanel" aria-labelledby="tabbtn-system" hidden>
     <main class="decide">
       <h2 class="task-h">How the parts fit together in the full system</h2>
-      <p class="task-sub">Models propose, code enforces the checks, and people authorize the work. Domains such as weather and agriculture plug into the same controller.</p>
+      <p class="task-sub">A person asks and approves the exact goal; models turn the question into a request and a plan; code fixes the goal, runs the checks and releases the result. Advisory checks never gate release. Each step's colour names the tier that runs it.</p>
       <p class="mode-label" role="note">A diagram of the full system: these pages run only part of it</p>
       <figure class="system-figure">
-        <img src="img/how-it-works.svg" width="2000" height="1460" alt="The full system in layers. 1: the person and assistant choose a recipe and state the goal. 2: a bound task contract freezes the goal and records authorization. 3: the controller plans and runs supported workflows, with privacy checks that can block outgoing sends. 4: release and answer, where code enforces the checks. Below, peer domains (weather, geo, agriculture, finance, and a planned impact domain) supply inputs and calculations. At the bottom, typed observations from a small model help larger models reason, with task-specific checks; unknown stays unknown.">
-        <figcaption>Solid outlines are the core flow; dashed outlines are optional or planned. The bottom line names the models each role runs on today; the design names roles, not models. In the four recorded runs, code made the release decision.</figcaption>
+        <img src="img/how-it-works.svg" width="2000" height="1324" alt="The full system from question to released result. A person asks a question in plain language. 1, the assistant (models): three goal compilers on the WORKHORSE tier, a REASONING planner and repairer, and a next-skill choice made by TYPED INFERENCE (System 1), or by an EFFICIENT model when System 1 is unsure; an optional advisory check of the person's reply, and an unresolved reply goes back to the person. 2, the task contract (code): the three goals must agree, code fixes the goal with a fingerprint, and the person approves that exact goal. 3, the controller (code): fixed stage order, plan validation, routing and cost, the outgoing privacy check (System 1, deferring to WORKHORSE when unsure), an optional EFFICIENT scope check and the required receipt checks. 4, scientific skills run over typed data and tools. The controller releases a result only when the required receipts and the configured final verdict agree: code, or a model verifier if configured; a mismatch is held for review. After release, answer checks on the written answer (EFFICIENT checks with a WORKHORSE second read, and on some routes a System 1 witness) record, or block, depending on the route. Advisory models, a grader and a fault simulator sit outside the run; they authorize nothing and do not gate release.">
+        <figcaption>Each chip's colour names the tier that runs it: REASONING, WORKHORSE, EFFICIENT, TYPED INFERENCE (System 1) or CODE. Dashed boxes and chips are optional, advisory or evaluation roles; advisory checks do not gate release. In the four recorded runs, code gave the final verdict and the answer checks only recorded; a route can instead be set to block a mismatched answer. The footer names the models each tier runs on today; the design names roles, not models. <a href="docs/how-it-works.md">Read the diagram, box by box</a>.</figcaption>
       </figure>
     </main>
   </div>

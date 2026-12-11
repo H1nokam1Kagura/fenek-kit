@@ -671,7 +671,7 @@ test("live: the key exchange times out, and network or JSON errors come back as 
 });
 
 test("the page contacts no host but openrouter.ai", () => {
-  for (const f of ["index.html", "js/app.js", "js/live.js", "js/engine.js", "js/script.js", "js/principles.js", "js/replay.js", "js/replay-model.js", "js/decide.js", "js/impact.js", "js/impact-model.js", "data/runs.js", "data/sam-synthetic.js", "css/style.css", "data/maize-synthetic.js", "js/maize-model.js", "js/maize.js"]) {
+  for (const f of ["index.html", "js/app.js", "js/live.js", "js/engine.js", "js/script.js", "js/principles.js", "js/replay.js", "js/replay-model.js", "js/decide.js", "js/impact.js", "js/impact-model.js", "data/runs.js", "data/sam-kenya-2019.js", "css/style.css", "data/maize-synthetic.js", "js/maize-model.js", "js/maize.js"]) {
     const urls = read(f).match(/https?:\/\/[^\s"'`)<>]+/g) || [];
     // The SVG namespace is an identifier for createElementNS, never fetched.
     for (const u of urls) assert(/^https:\/\/openrouter\.ai([\/;]|$)/.test(u) || u === "http://www.w3.org/2000/svg", f + " names " + u);
@@ -701,7 +701,7 @@ test("there is a docs page for every part of the diagram", () => {
 // ------------------------------------------------------------- recorded runs (the replay tab)
 const M = require(path.join(ROOT, "js", "replay-model.js"));
 const RUNS = require(path.join(ROOT, "data", "runs.js"));
-// The confidential denylist (names of the decision model, its maker, internal labels) is checked by a
+// The confidential denylist (names of the typed-inference model, its maker, internal labels) is checked by a
 // private release check kept outside this repository. Only generic checks live here.
 test("replay: every recorded run matches the trace schema, and the checker catches broken traces", () => {
   assert(RUNS.length >= 3 && RUNS.length <= 5, "a gallery of 3 to 5 runs");
@@ -829,7 +829,7 @@ test("public text carries no email address, local path, long hex id or money fig
     [/[$€£]\s?\d/, "money figure"],
   ];
   assert(checks[0][0].test("a.b@example.org") && checks[1][0].test("C:/Users/x") && checks[2][0].test("a".repeat(40)) && checks[3][0].test("$5"), "positive controls");
-  for (const f of publicTextFiles().concat(["css/style.css", "data/sam-synthetic.js"])) {
+  for (const f of publicTextFiles().concat(["css/style.css", "data/sam-kenya-2019.js"])) {
     const t = read(f);
     for (const [re, what] of checks) { const m = t.match(re); assert(!m, f + ": " + what + " " + (m && m[0])); }
   }
@@ -923,64 +923,268 @@ test("vision page: one screen, the four topics, and no pack taxonomy", () => {
   assert(!/\b(Weather|Geo|Agriculture|Finance|Impact)\b pack|\bpacks?\b/i.test(v), "no pack taxonomy");
 });
 
-test("impact recipe: hand-checked multipliers, a balanced SAM, refused edits become drafted requests, and the receipt is complete", () => {
+test("impact recipe: each stage matches its worked check (Bass, K, surplus, NPV, SAM multipliers, supply-constrained multipliers)", () => {
+  const I = require(path.join(ROOT, "js", "impact-model.js"));
+  const near = (a, b, tol, what) => assert(Math.abs(a - b) <= tol, what + ": " + a + " vs " + b);
+  // Stage 1, Bass with innovation 0.03, imitation 0.38, ceiling 0.65 (worked inputs, not sourced values).
+  const d = I.bassPath(0.03, 0.38, 0.65, 10);
+  eq(d[0], 0, "no adoption in the launch year");
+  [[1, 0.0195], [2, 0.0456], [3, 0.0798], [5, 0.1774], [8, 0.3823], [10, 0.5087]].forEach(([t, v]) => near(d[t], v, 5e-5, "discrete Bass, year " + t));
+  [[1, 0.0232], [2, 0.0553], [3, 0.0978], [5, 0.2153], [8, 0.4236], [10, 0.5283]].forEach(([t, v]) => near(I.bassContinuous(0.03, 0.38, 0.65, t), v, 5e-5, "continuous Bass, year " + t));
+  // Negative control: the uncorrected step (imitation on the share of all farmers) diffuses more slowly; the recipe does not use it.
+  const old = [0]; for (let t = 1; t <= 10; t++) old.push(Math.min(0.65, old[t - 1] + (0.03 + 0.38 * old[t - 1]) * (0.65 - old[t - 1])));
+  near(old[10], 0.3811, 5e-5, "the uncorrected form's worked value");
+  assert(d[10] - old[10] > 0.1, "the recipe's Bass step is the corrected one");
+  near(Math.max(...I.bassPath(0.1, 1, 0.3, 30)), 0.3, 1e-12, "adoption never passes the ceiling");
+  // Stage 2, K: DREAM yield-to-K, and the unit-cost option.
+  near(I.kMax(0.20, 1, 0.05, "dream"), 0.1583, 5e-5, "K with yield gain 0.20, cost change 0.05, supply elasticity 1");
+  near(I.kMax(0.42, 1, 0, "dream"), 0.42, 1e-12, "DREAM K at the sourced yield gain");
+  near(I.kMax(0.42, 2, 0, "dream"), 0.21, 1e-12, "DREAM K falls with the supply elasticity");
+  near(I.kMax(0.42, 1, 0, "unit-cost"), 0.296, 5e-4, "unit-cost K ignores the elasticity");
+  // Stage 3, surplus: K 0.10, supply 1.0, demand 0.5, price 100, quantity 1,000.
+  const s = I.surplus(0.1, 1, 0.5, 100, 1000);
+  near(s.Z, 0.0667, 5e-5, "relative price fall");
+  near(s.cs, 6777.8, 0.05, "consumer surplus"); near(s.ps, 3388.9, 0.05, "producer surplus"); near(s.ts, 10166.7, 0.05, "total surplus");
+  near(s.ts, 100 * 1000 * 0.1 * (1 + 0.5 * s.Z * 0.5), 1e-9, "total = P0 Q0 K (1 + Z n / 2)");
+  near(s.ps / s.ts, 0.5 / 1.5, 1e-12, "producer share = demand elasticity / (sum of elasticities)");
+  // NPV: adoption 0, 0.1, 0.3, 0.5, 0.6 with K_max 0.10 at 10%.
+  const ts = [0, 0.1, 0.3, 0.5, 0.6].map((a) => I.surplus(0.1 * a, 1, 0.5, 100, 1000).ts);
+  [0, 1001.67, 3015.0, 5041.67, 6060.0].forEach((v, t) => near(ts[t], v, 0.005, "total surplus, year " + t));
+  near(I.npv(ts, 0.1), 11329.3, 0.05, "NPV");
+  // Stage 4: a hand-checked inverse, then the worked 4-account SAM (Maize, Other, Rural, Urban).
+  const inv = I.inverse([[0.8, -0.3], [-0.4, 0.9]]);
+  [[1.5, 0.5], [2 / 3, 4 / 3]].forEach((row, i) => row.forEach((v, j) => near(inv[i][j], v, 1e-12, "inverse " + i + "," + j)));
+  const A4 = [[0.10, 0.025, 0.25, 0.0667], [0.20, 0.20, 0.4167, 0.40], [0.50, 0.10, 0, 0.0333], [0.05, 0.125, 0, 0]];
+  const M4 = I.inverse(A4.map((r, i) => r.map((x, j) => (i === j ? 1 : 0) - x)));
+  [3.877, 8.251, 12.804, 1.225].forEach((v, i) => near(M4[i][2] * 10, v, 5e-4, "unconstrained, +10 to rural households, account " + i));
+  const c1 = I.constrained(A4, [0], [0, 10, 0], [0]);
+  [5.897, 10.614, 0.737].forEach((v, i) => near(c1.yU[i], v, 5e-4, "maize fixed, +10 to rural households, account " + (i + 1)));
+  near(c1.xC[0], -2.850, 5e-4, "extra household maize demand leaks to imports");
+  const c2 = I.constrained(A4, [0], [0, 0, 0], [10]);
+  [6.072, 5.649, 1.259].forEach((v, i) => near(c2.yU[i], v, 5e-4, "maize output +10, account " + (i + 1)));
+  near(c2.xC[0], 7.352, 5e-4, "the maize surplus left for export or stock");
+  // The Kenya 2019 macro SAM: balanced to the printed rounding, and its multipliers.
+  eq(I.checkBalanced(I.SAM, 2), [], "the Kenya SAM balances to within the printed table's rounding");
+  I.totals(I.SAM).cols.forEach((c, j) => near(c, I.SAM.printed_totals[j], 1, "column " + I.SAM.accounts[j] + " matches its printed total"));
+  const unbalanced = JSON.parse(JSON.stringify(I.SAM)); unbalanced.flows[1][4] += 100;
+  assert(I.checkBalanced(unbalanced, 2).length > 0, "negative control: an unbalanced SAM is caught");
+  const mm = I.multipliers(I.SAM), at = (n) => mm.accounts.indexOf(n);
+  eq(mm.accounts, ["Activities", "Commodities", "Factors", "Enterprises", "Households"], "the endogenous accounts");
+  near(mm.M[at("Factors")][at("Households")], 1.578, 0.002, "GDP per 1 KSh into households");
+  near(mm.M[at("Households")][at("Households")], 2.414, 0.002, "household income per 1 KSh into households");
+  near(mm.M[at("Activities")][at("Households")], 2.879, 0.002, "activity output per 1 KSh into households");
+  near(mm.M[at("Factors")][at("Activities")], 2.137, 0.002, "GDP per 1 KSh of activity demand");
+  near(mm.M[at("Households")][at("Activities")], 1.915, 0.002, "household income per 1 KSh of activity demand");
+  // Splitting a crop account out of activities with the same spending pattern leaves the unconstrained multipliers unchanged.
+  const sp = I.multipliers(I.splitCrops(I.SAM, I.SAM.crop_share_of_gdp)), sat = (n) => sp.accounts.indexOf(n);
+  near(sp.M[sat("Households")][sat("Households")], mm.M[at("Households")][at("Households")], 1e-9, "the split keeps the household multiplier");
+  near(sp.M[sat("Crops (holds maize)")][sat("Households")] + sp.M[sat("Other activities")][sat("Households")], mm.M[at("Activities")][at("Households")], 1e-9, "the split keeps activity output");
+  near(I.SAM.crop_share_of_gdp, 0.303, 1e-12, "crops' share of GDP, Thurlow (2021) Table 11");
+  // The two economy-wide views are separate: the constrained one injects output only, never the producer surplus as well.
+  const ew0 = I.economyWide(I.SAM, 10, 0);
+  near(ew0.constrained.gdp, 0, 1e-12, "no output change, no constrained effect, whatever the producer surplus");
+  near(ew0.unconstrained.household_income, 10 * mm.M[at("Households")][at("Households")], 1e-9, "unconstrained = M x producer surplus");
+  const ew1 = I.economyWide(I.SAM, 0, 10);
+  near(ew1.unconstrained.gdp, 0, 1e-12, "no producer surplus, no unconstrained effect, whatever the output");
+  assert(ew1.constrained.gdp > 0 && ew1.constrained.crop_surplus_for_export_or_stock > 0, "extra crop output raises GDP and leaves a surplus to export or stock");
+});
+
+test("impact recipe: sourced defaults, refused out-of-range edits become drafted requests, and the receipt is complete", () => {
   const I = require(path.join(ROOT, "js", "impact-model.js"));
   const E = require(path.join(ROOT, "js", "engine.js"));
-  // Hand-checked: (I - A) = [[0.8, -0.3], [-0.4, 0.9]], det 0.6, inverse [[1.5, 0.5], [2/3, 4/3]].
-  const inv = I.inverse([[0.8, -0.3], [-0.4, 0.9]]);
-  [[1.5, 0.5], [2 / 3, 4 / 3]].forEach((row, i) => row.forEach((v, j) => assert(Math.abs(inv[i][j] - v) < 1e-12, "inverse " + i + "," + j)));
-  const tiny = { accounts: ["A", "H", "R"], endogenous: ["A", "H"], flows: [[20, 30, 50], [40, 0, 35], [40, 45, 0]] };
-  eq(I.checkBalanced(tiny), [], "the tiny SAM balances");
-  const mm = I.multipliers(tiny);
-  // A = [[20/100, 30/75], [40/100, 0]] = [[0.2, 0.4], [0.4, 0]]; (I-A) det = 0.8 - 0.16 = 0.64; M = [[1, 0.4], [0.4, 0.8]] / 0.64.
-  [[1 / 0.64, 0.4 / 0.64], [0.4 / 0.64, 0.8 / 0.64]].forEach((row, i) => row.forEach((v, j) => assert(Math.abs(mm.M[i][j] - v) < 1e-12, "tiny M " + i + "," + j)));
-  eq(I.checkBalanced(I.SAM), [], "the shipped SAM balances: every row total equals its column total");
-  const unbalanced = JSON.parse(JSON.stringify(I.SAM)); unbalanced.flows[0][1] += 1; // off the diagonal, so a row and a different column change
-  assert(I.checkBalanced(unbalanced).length > 0, "negative control: an unbalanced SAM is caught");
-  for (const v of [0, 0.4, 10.5, 25, -3, NaN]) {
-    const r = I.run({ maize_change_pct: v }, 29, E.sha256);
-    assert(!r.ran && r.request.kind === "drafted request" && /impact calculation was not run/.test(r.request.status), "edit " + v + " is refused and drafted");
+  const D = I.DEFAULTS;
+  eq([D.yield_gain_pct, D.adoption_ceiling_pct, D.discount_rate_pct, D.years, D.k_convention], [42, 65, 10, 20, "dream"], "defaults from the sourced paper");
+  eq([I.FIXED.base_output_t.value, I.FIXED.ksh_per_usd.value], [3688500, 102], "fixed sourced values");
+  for (const k of ["bass_p", "bass_q", "supply_elasticity", "demand_elasticity"]) assert(/^Assumption/.test(I.RECIPE.edits[k].source), k + " is labelled an assumption");
+  assert(/^Assumption/.test(I.FIXED.price_ksh_per_t.source), "the price is labelled an assumption");
+  for (const k of ["yield_gain_pct", "adoption_ceiling_pct", "discount_rate_pct", "years"]) assert(/Willy et al\. \(2021\)/.test(I.RECIPE.edits[k].source), k + " names its source");
+  // Every numeric edit is refused just outside its range, and as NaN; the choice and the whole-number rule hold.
+  const refusedAs = (edits, why) => {
+    const r = I.run(edits, E.sha256);
+    assert(!r.ran && r.request.kind === "drafted request" && /impact calculation was not run/.test(r.request.status), JSON.stringify(edits) + " is refused and drafted");
+    assert(r.request.because.some((p) => why.test(p)), JSON.stringify(r.request.because) + " should match " + why);
+    assert(!("receipt" in r), "a refused run has no receipt");
+  };
+  for (const k of Object.keys(I.RECIPE.edits)) {
+    const e = I.RECIPE.edits[k];
+    if (e.choices) continue;
+    const span = e.max - e.min;
+    for (const v of [e.min - span / 100 - 1e-9, e.max + span / 100 + 1e-9]) refusedAs(Object.assign({}, D, { [k]: v }), new RegExp(k + " = .* is outside the demo's allowed range"));
+    refusedAs(Object.assign({}, D, { [k]: NaN }), new RegExp(k + " must be a number"));
+    assert(I.run(Object.assign({}, D, { [k]: e.min }), E.sha256).ran && I.run(Object.assign({}, D, { [k]: e.max }), E.sha256).ran, k + ": both ends of the range run");
   }
-  assert(I.validatePlan([{ pack: "Impact", tool: "sam_multiplier", args: {} }]).length > 0, "a plan without the recipe's steps is refused");
-  const swapped = I.makePlan({ maize_change_pct: 3 }); swapped[0].tool = "other_tool";
-  assert(I.validatePlan(swapped).length > 0, "an unreviewed tool is refused");
-  const ok = I.run({ maize_change_pct: 3 }, 29, E.sha256);
-  assert(ok.ran, "an edit inside the range runs");
-  const rc = ok.receipt;
-  for (const k of ["recipe", "plan_validated", "inputs", "method", "assumption", "licence", "label", "result"]) assert(k in rc, "receipt has " + k);
-  for (const k of ["onset_day", "maize_change_pct", "sam", "sam_sha256"]) assert(rc.inputs[k] != null, "receipt input " + k);
+  refusedAs(Object.assign({}, D, { yield_gain_pct: 80 }), /yield_gain_pct = 80 is outside/);
+  refusedAs(Object.assign({}, D, { k_convention: "J" }), /k_convention = J is not one of the allowed choices/);
+  refusedAs(Object.assign({}, D, { years: 7.5 }), /years must be a whole number/);
+  // The default run.
+  const ok = I.run(D, E.sha256);
+  assert(ok.ran, "the defaults run");
+  const rc = ok.receipt, rs = rc.result;
+  for (const k of ["recipe", "plan_validated", "inputs", "method", "assumptions", "licence", "label", "result"]) assert(k in rc, "receipt has " + k);
+  eq(rc.recipe, "maize-variety-impact/2");
+  eq(rc.inputs.edits, D, "the receipt records every edit");
+  for (const k of ["base_output_t", "price_ksh_per_t", "ksh_per_usd"]) assert(rc.inputs.fixed[k] != null, "receipt fixed input " + k);
   assert(/^[0-9a-f]{64}$/.test(rc.inputs.sam_sha256), "the SAM is pinned by its hash");
-  assert(/not a recorded run and not a forecast/.test(rc.label), "the label says illustrative, not a forecast");
-  assert(rc.result.household_income_by_group.length >= 2, "income by household group");
-  const sumOut = rc.result.output_by_activity.reduce((a, x) => a + x.change, 0);
-  assert(Math.abs(sumOut - rc.result.total_output_change) < 0.05, "the total output is the sum of the activities");
-  // Linearity: doubling the shock doubles every effect.
-  const two = I.run({ maize_change_pct: 6 }, 29, E.sha256).receipt.result;
-  assert(Math.abs(two.total_output_change - 2 * rc.result.total_output_change) < 0.05, "the multiplier is linear in the shock");
+  assert(/not the private model/.test(rc.label) && /not a forecast/.test(rc.label), "the label says illustration, not the private model, not a forecast");
+  assert(/CC BY 4\.0/.test(rc.licence) && /10\.2499\/p15738coll2\.134819/.test(rc.licence), "the receipt carries the SAM's licence and DOI");
+  assert(/alternatives, not added/.test(rc.method), "the receipt says the two economy-wide views are not added");
+  eq(rs.by_year.length, 21, "launch year plus 20 years");
+  assert(rs.by_year.every((x) => x.adoption_pct <= 65), "adoption stays under the ceiling");
+  near2(rs.by_year[20].adoption_pct, 64.9, "final adoption share");
+  eq(rs.economy_year, 20, "the economy-wide step uses the final year");
+  eq(rs.unconstrained.injection, rs.by_year[20].producer, "unconstrained injects the final year's producer surplus");
+  near2(rs.constrained.injection, rs.extra_output_tonnes * I.FIXED.price_ksh_per_t.value / 1e9, "constrained injects the extra output's value");
+  // NPV is the discounted sum of the yearly totals shown.
+  const disc = rs.by_year.reduce((a, x) => a + x.total / Math.pow(1.1, x.year), 0);
+  assert(Math.abs(disc - rs.npv.total) < 0.05, "the NPV is the discounted sum of the yearly totals: " + disc + " vs " + rs.npv.total);
+  assert(Math.abs(rs.npv.producer + rs.npv.consumer - rs.npv.total) < 0.02, "producer + consumer = total");
+  // Pinned default results, so a silent change to a stage shows up.
+  eq([rs.k_max, rs.large_shift, rs.npv.total, rs.npv.producer, rs.npv.total_usd_million], [0.42, true, 147.61, 49.2, 1447], "default K and NPV");
+  eq([rs.unconstrained.gdp, rs.unconstrained.household_income, rs.constrained.gdp, rs.constrained.crop_surplus_for_export_or_stock], [19.34, 29.6, 13.34, 6.25], "default economy-wide results");
+  // The unit-cost option runs and is recorded.
+  const uc = I.run(Object.assign({}, D, { k_convention: "unit-cost" }), E.sha256);
+  assert(uc.ran && uc.receipt.result.k_max === 0.296 && /unit-cost view/.test(uc.receipt.method), "the unit-cost option is labelled in the receipt");
+  function near2(a, b, what) { assert(Math.abs(a - b) <= 0.011, what + ": " + a + " vs " + b); }
+});
+
+test("impact recipe: inputs each in range that combine into too large a shift are refused (peak K above 0.5, peak price fall above 30%)", () => {
+  const I = require(path.join(ROOT, "js", "impact-model.js"));
+  const E = require(path.join(ROOT, "js", "engine.js"));
+  const D = I.DEFAULTS;
+  eq([I.LIMITS.k_peak, I.LIMITS.price_fall], [0.5, 0.3], "the joint limits");
+  const refused = (edits, kWhy, zWhy) => {
+    eq(I.validateEdits(edits), [], JSON.stringify(edits) + " is inside every per-input range");
+    const r = I.run(edits, E.sha256);
+    assert(!r.ran && r.request.kind === "drafted request" && /impact calculation was not run/.test(r.request.status) && !("receipt" in r), JSON.stringify(edits) + " is refused and drafted");
+    const why = r.request.because.join("; ");
+    eq(/peak supply shift K = [0-9.]+ \(at the adoption ceiling\) is outside the demo's allowed limit of 0\.5/.test(why), kWhy, "K limit named: " + why);
+    eq(/peak maize price fall = \d+% is outside the demo's allowed limit of 30%/.test(why), zWhy, "price-fall limit named: " + why);
+    return why;
+  };
+  // Both limits: the review's extreme set, with the supply elasticity at its lowest allowed value.
+  const both = refused(Object.assign({}, D, { yield_gain_pct: 60, supply_elasticity: 0.6, demand_elasticity: 0.1, adoption_ceiling_pct: 90, bass_p: 0.1, bass_q: 1, years: 30 }), true, true);
+  assert(/K = 0\.9 /.test(both) && /fall = 77%/.test(both), "the refusal states the peak K and price fall: " + both);
+  // K only: peak K 0.65, price fall 11%.
+  refused(Object.assign({}, D, { yield_gain_pct: 60, supply_elasticity: 0.6, demand_elasticity: 3 }), true, false);
+  // Price fall only: peak K 0.378, price fall 34%.
+  refused(Object.assign({}, D, { adoption_ceiling_pct: 90, demand_elasticity: 0.1 }), false, true);
+  // Negative control: just inside both limits, and the defaults, run.
+  const ok = I.run(D, E.sha256);
+  assert(ok.ran, "the defaults run");
+  eq([ok.receipt.result.k_peak, ok.receipt.result.final_k, ok.receipt.result.price_fall_pct_final_year, ok.receipt.result.output_rise_pct_final_year], [0.273, 0.273, 18.2, 9.1], "default peak K, final K, price fall and output rise");
+  assert(I.run(Object.assign({}, D, { supply_elasticity: 0.6 }), E.sha256).ran, "peak K 0.455 and price fall 25% run");
+  // The old impossible case (supply elasticity 0.2) is now outside the per-input range as well.
+  assert(!I.run(Object.assign({}, D, { supply_elasticity: 0.2 }), E.sha256).ran, "supply elasticity 0.2 is refused");
 });
 
 test("impact recipe: missing, unknown and malformed edits are refused, and plan arguments must be exact", () => {
   const I = require(path.join(ROOT, "js", "impact-model.js"));
+  const D = I.DEFAULTS;
   const refused = (edits, why) => {
-    const r = I.run(edits, 29, E.sha256);
+    const r = I.run(edits, E.sha256);
     assert(!r.ran && r.request && r.request.because.some((p) => why.test(p)), JSON.stringify(edits) + " should be refused for " + why + ": " + JSON.stringify(r.request && r.request.because));
   };
-  refused({}, /maize_change_pct is missing/);
-  refused({ maize_change_pct: 3, unexpected: 1 }, /unexpected is not an edit/);
-  refused({ maize_change_pct: "3" }, /must be a number/);
+  refused({}, /yield_gain_pct is missing/);
+  const noYield = Object.assign({}, D); delete noYield.yield_gain_pct;
+  refused(noYield, /yield_gain_pct is missing/);
+  refused(Object.assign({}, D, { unexpected: 1 }), /unexpected is not an edit/);
+  refused(Object.assign({}, D, { yield_gain_pct: "42" }), /must be a number/);
   refused(null, /must be an object/);
   refused([3], /must be an object/);
-  eq(I.validateEdits({ maize_change_pct: 3 }), [], "a valid edit passes");
-  const good = I.makePlan({ maize_change_pct: 3 });
-  eq(I.validatePlan(good), [], "the plan from a valid edit passes");
+  eq(I.validateEdits(D), [], "the defaults pass");
+  const good = I.makePlan(D);
+  eq(good.map((s) => s.pack + ":" + s.tool), ["Agriculture:adoption_path", "Agriculture:yield_shift", "Impact:surplus_npv", "Impact:sam_economy_wide"], "the recipe's four steps, by pack");
+  eq(I.validatePlan(good), [], "the plan from valid edits passes");
   const mut = (f) => { const p = JSON.parse(JSON.stringify(good)); f(p); return I.validatePlan(p); };
-  assert(mut((p) => { p[1].args = {}; }).some((x) => /maize_change_pct is missing/.test(x)), "empty arguments on the Agriculture step are refused");
-  assert(mut((p) => { p[2].args = { maize_change_pct: 3 }; }).some((x) => /not an argument this step takes/.test(x)), "the edit on the wrong step is refused");
+  assert(mut((p) => { p[0].args = {}; }).some((x) => /bass_q is missing/.test(x)), "empty arguments on the adoption step are refused");
+  assert(mut((p) => { p[3].args = { yield_gain_pct: 42 }; }).some((x) => /not an argument this step takes/.test(x)), "an edit on the wrong step is refused");
   assert(mut((p) => { p[1].args.extra = 1; }).some((x) => /extra is not an argument/.test(x)), "an extra argument is refused");
+  assert(mut((p) => { p[2].args.discount_rate_pct = 25; }).some((x) => /outside the demo's allowed range/.test(x)), "an out-of-range plan argument is refused");
   assert(mut((p) => { p[0].shell = "x"; }).some((x) => /unexpected fields/.test(x)), "an extra step field is refused");
   assert(mut((p) => { p[1].args = null; }).some((x) => /args must be an object/.test(x)), "null args are refused");
   assert(mut((p) => { p[1] = null; }).some((x) => /not a step object/.test(x)), "a null step is refused without throwing");
+  assert(mut((p) => { p[0].tool = "other_tool"; }).some((x) => /not the recipe's step/.test(x)), "an unreviewed tool is refused");
+  assert(I.validatePlan([{ pack: "Impact", tool: "sam_economy_wide", args: {} }]).length > 0, "a plan without the recipe's steps is refused");
   assert(I.validatePlan("steps").length > 0 && I.validatePlan(null).length > 0, "a non-list plan is refused");
+});
+
+test("impact tab: stages, result tables, refusal and reset on the page, and full credits with licences and DOIs", async () => {
+  const html = read("examples.html");
+  const panel = html.slice(html.indexOf('<div id="tab-impact"'), html.indexOf('<section id="data-credits"'));
+  for (const re of [/<strong>Adoption\.<\/strong>/, /<strong>Cost shift\.<\/strong>/, /<strong>Who gains\.<\/strong>/, /<strong>The wider economy\.<\/strong>/]) assert(re.test(panel), "explains the stage " + re);
+  const credits = panel.slice(panel.indexOf('id="im-credits"'));
+  assert(/<h3 id="im-credits-h">Sources and credits<\/h3>/.test(credits), "a Sources and credits section in the tab");
+  for (const [who, lic, id] of [["Willy, D. K.", /CC BY 4\.0/, "10.5897/JDAE2021.1274"], ["Thurlow, J. (2021)", /CC BY 4\.0/, "10.2499/p15738coll2.134819"],
+    ["Bass, F. M. (1969)", /copyright/i, "10.1287/mnsc.15.5.215"], ["Alston, J. M., Norton, G. W.", /All rights reserved/, "Cornell University Press"],
+    ["Wood, S., You, L.", /DREAM/, "hdl:10568/155755"], ["Pyatt, G.", /copyright/i, "10.2307/2231503"], ["Haggblade, S.", /copyright/i, "10.1016/0305-750X(89)90232-5"],
+    ["Breisinger, C.", /IFPRI/, "10.2499/9780896297838fsp5"], ["Subramanian, S.", /copyright/i, "10.1086/451857"]]) {
+    const li = credits.split("<li>").find((x) => x.includes(who)) || "";
+    assert(lic.test(li) && li.includes(id), "credits " + who + " with its licence and identifier");
+  }
+  assert(/CREAMpy/.test(credits) && /MIT License/.test(credits) && /version 1\.0\.0/.test(credits), "CREAMpy is credited with its licence and version");
+  assert(/not checked against the paper/.test(credits) && /teaching values/.test(credits) && /illustrative, not a market price/.test(credits), "the assumptions say they are assumptions");
+  assert(!/Maredia|10\.1177\/002224379002700107/.test(html + read("NOTICE") + read("README.md") + read("js/impact-model.js")), "no unverified citation or DOI");
+  assert(/doi:10\.7910\/DVN\/ALUXSI/.test(credits), "the detailed SAM dataset is named");
+  const notice = read("NOTICE");
+  assert(/derived from CREAMpy/.test(notice) && /Copyright \(c\) 2026 Neil Hausmann/.test(notice) && /Permission is hereby granted, free of charge/.test(notice) &&
+    /WITHOUT WARRANTY OF ANY KIND/.test(notice) && /q\*A\/A_max/.test(notice), "NOTICE carries CREAMpy's full MIT notice and the changes");
+  assert(/CREAMpy v1\.0\.0/.test(read("js/impact-model.js")) && /MIT License/.test(read("js/impact-model.js")), "the ported file names CREAMpy, its version and licence");
+  assert(/CC BY 4\.0/.test(read("data/sam-kenya-2019.js")) && /doi:10\.2499\/p15738coll2\.134819/.test(read("data/sam-kenya-2019.js")), "the SAM file carries its licence and source");
+  for (const f of ["examples.html", "js/impact.js", "js/impact-model.js", "data/sam-kenya-2019.js", "README.md", "NOTICE", "docs/packs.md"])
+    assert(!/\boccam\b|\briapa\b|economic opportunity|\bK7\b|\bpartners?\b/i.test(read(f)), f + " carries no internal name");
+  // On the page: default results, then a refused edit, then reset.
+  const p = await loadPage(ROOT, { page: "examples.html" });
+  p.$("tabbtn-impact").click();
+  const out = () => p.$("im-out");
+  assert(/Plan validated/.test(out().textContent), "the defaults run at load");
+  eq(out().querySelectorAll("table").length, 3, "three result tables: by year, NPV, economy-wide");
+  assert(/Unconstrained/.test(out().textContent) && /Supply-constrained/.test(out().textContent) && /Receipt/.test(out().textContent), "both economy-wide views and the receipt");
+  eq(p.$("im-e-yield_gain_pct").value, "42", "the yield gain field starts at the sourced default");
+  p.$("im-e-yield_gain_pct").value = "80"; p.$("im-run").click();
+  assert(/Plan refused/.test(out().textContent) && /Drafted request/.test(out().textContent) && /yield_gain_pct = 80 is outside/.test(out().textContent), "an out-of-range edit becomes a drafted request");
+  eq(out().querySelectorAll("table").length, 0, "no results when refused");
+  p.$("im-reset").click();
+  assert(/Plan validated/.test(out().textContent) && p.$("im-e-yield_gain_pct").value === "42", "reset restores the sourced defaults and runs");
+});
+
+test("impact tab: K is worded as a supply shift, the price fall and caution sit by the result, and the present value is labelled gross", async () => {
+  const I = require(path.join(ROOT, "js", "impact-model.js"));
+  const html = read("examples.html");
+  const panel = html.slice(html.indexOf('<div id="tab-impact"'), html.indexOf('<section id="data-credits"'));
+  const p = await loadPage(ROOT, { page: "examples.html" });
+  p.$("tabbtn-impact").click();
+  const out = () => p.$("im-out"), text = () => out().textContent;
+  // H2: K under DREAM is a supply shift as a share of the price, not the fall in unit cost.
+  assert(/the supply curve shifts down by 42% of the price \(the DREAM convention\)/.test(text()), "K 0.42 is a 42% supply shift as a share of the price");
+  assert(/not the fall in unit cost, which for the same yield gain is 29\.6% \(the unit-cost view\)/.test(text()), "the unit-cost fall, 29.6%, is stated as different");
+  for (const s of [text(), panel, read("README.md"), read("docs/packs.md"), I.RECIPE.steps[1].does])
+    assert(!/\d+% fall in unit cost|proportional fall in unit cost|into a fall in unit (production )?cost/.test(s), "K is never called a fall in unit cost");
+  // H3: the price fall is stated with its number, and the caution is next to the result, before and after the present value.
+  assert(!/price a little/.test(panel) && /by about 18% by the final year/.test(panel), "the stage text gives the price fall");
+  const notes = out().querySelectorAll("p").filter((n) => n.getAttribute("role") === "note" && n.classList.contains("p-bad"));
+  assert(notes.length >= 2, "two prominent cautions, found " + notes.length);
+  assert(/18\.2% fall in the maize price and a 9\.1% rise in output/.test(notes[0].textContent) && /treat every figure below as rough/.test(notes[0].textContent), "the caution names the price and output change");
+  const tables = out().querySelectorAll("table");
+  const pv = tables[1];
+  assert(pv.parentNode.nextSibling === notes[1] || /18\.2% price fall/.test(notes[1].textContent), "a one-line caution follows the present value table");
+  // M1: the present value is gross, not a net present value.
+  assert(/Present value of gross gains \(no costs deducted\)/.test(text()), "the heading says gross, no costs deducted");
+  const cap = pv.querySelector("caption").textContent;
+  assert(/^Teaching scenario only, not a forecast or programme valuation/.test(cap) && /before any research or rollout costs/.test(cap) && /Not a net present value/.test(cap), "the caption: " + cap);
+  eq(pv.parentNode.getAttribute("aria-label"), "Present value of gains (no costs deducted)", "the table's accessible label");
+  assert(!/Net present value|\bNPV\b/.test(text()), "the result never says net present value");
+  assert(/no costs deducted/.test(I.RECIPE.steps[2].does) && !/net present value/.test(I.RECIPE.steps[2].does), "the step text says no costs deducted");
+  // M4 and M2: the banner says software checks, not economics; the trade assumption is stated beside the economy-wide view.
+  assert(/Software checks passed/.test(text()) && /not a check of economic plausibility or accuracy/.test(text()), "the banner does not overstate");
+  assert(/Stage 3 assumes a closed economy/.test(tables[2].querySelector("caption").textContent), "the economy-wide table states the closed-economy assumption");
+  // The unit-cost option is worded as the fall in unit cost.
+  p.$("im-e-k_convention").value = "unit-cost"; p.$("im-run").click();
+  assert(/unit cost falls 29\.6% \(the unit-cost view, the option\)/.test(text()), "the unit-cost option states the unit-cost fall");
+  // H1 on the page: a combination over the limit becomes a drafted request.
+  p.$("im-reset").click();
+  p.$("im-e-adoption_ceiling_pct").value = "90"; p.$("im-e-demand_elasticity").value = "0.1"; p.$("im-run").click();
+  assert(/Plan refused/.test(text()) && /Drafted request/.test(text()) && /peak maize price fall = 34% is outside the demo's allowed limit of 30%/.test(text()), "the joint limit refuses on the page");
+  eq(out().querySelectorAll("table").length, 0, "no results when refused");
 });
 
 test("live: finishSignIn never throws when storage, history or the address cannot be read", async () => {
@@ -1025,7 +1229,12 @@ test("licence note: the code licence covers no data, and each data source has it
       const line = s.split("\n").filter((l) => l.includes(src)).join(" ");
       assert(lic.test(line) && line.includes(doi), f + ": " + src + " carries its licence and DOI");
     }
-    assert(/synthetic social accounting matrix/i.test(s) && /toy rainfall/i.test(s), f + " covers the invented data");
+    assert(/synthetic maize seasons/i.test(s) && /toy rainfall/i.test(s), f + " covers the invented data");
+    for (const [src, doi] of [["Thurlow, J.", "10.2499/p15738coll2.134819"], ["Willy, D. K.", "10.5897/JDAE2021.1274"]]) {
+      const line = s.split("\n").filter((l) => l.includes(src)).join(" ");
+      assert(/CC BY 4\.0/.test(line) && line.includes(doi), f + ": " + src + " carries its licence and DOI");
+    }
+    assert(!/sam-synthetic/.test(s), f + " no longer lists the removed synthetic SAM");
   }
 });
 
@@ -1114,7 +1323,7 @@ const PAGES = {
   "examples.html": {
     maize: "Synthetic scenarios: not local estimates, not observations and not a real hindcast",
     cover: "Toy index payout rule on synthetic seasons: not an insurance product, not a priced premium and not advice",
-    impact: "Toy recipe on a synthetic economy table; not real economic results",
+    impact: "An illustration built from public methods and openly licensed data: not the private model and not a forecast",
   },
 };
 const DISCLOSURE = Object.assign({}, PAGES["index.html"], PAGES["examples.html"]);
@@ -1154,7 +1363,8 @@ test("pre-read: it ends by sending the reader to the run, and the run page links
   const p = await loadPage(ROOT);
   const items = p.$("tiers-list").children.map((li) => li.textContent);
   eq(items.length, 1 + M.TIERS.length, "the person plus every tier");
-  M.TIERS.forEach((tier) => assert(items.some((x) => x.startsWith(tier) && x.includes(M.TIER_NOTE[tier])), tier));
+  M.TIERS.forEach((tier) => assert(items.some((x) => x.startsWith(M.tierLabel(tier)) && x.includes(M.TIER_NOTE[tier])), tier));
+  assert(items.some((x) => x.startsWith("TYPED INFERENCE")) && !items.some((x) => /\bDECISION\b/.test(x)), "the typed tier is shown as TYPED INFERENCE, not DECISION");
 });
 
 test("page: with no replay data the run page says it is empty and disables playback", async () => {
@@ -1888,9 +2098,9 @@ test("data licence: the original synthetic datasets are under CC0 1.0, named in 
   for (const f of ["NOTICE", "README.md"]) {
     const s = read(f);
     assert(/CC0 1\.0 Universal/.test(s), f + " names CC0 1.0 Universal");
-    for (const d of ["data/maize-synthetic.js", "data/sam-synthetic.js", "js/engine.js"]) assert(s.includes(d), f + " lists " + d);
+    for (const d of ["data/maize-synthetic.js", "js/engine.js"]) assert(s.includes(d), f + " lists " + d);
   }
-  for (const d of ["data/maize-synthetic.js", "data/sam-synthetic.js", "js/engine.js"]) assert(/CC0 1\.0 Universal/.test(read(d)), d + " carries its data licence");
+  for (const d of ["data/maize-synthetic.js", "js/engine.js"]) assert(/CC0 1\.0 Universal/.test(read(d)), d + " carries its data licence");
   const rm = read("README.md").replace(/\r\n/g, "\n");
   assert(/\| Synthetic maize seasons \|[^\n]*CC0 1\.0/.test(rm) && !/Invented for this demo; released with the code/.test(rm), "README rows name the licence");
   assert(/uninsured[^\n]*\n?[^\n]*net return = \(harvest revenue − operating cost − interest\) ÷ \(operating cost \+ interest\)/i.test(rm), "uninsured formula");
