@@ -318,3 +318,16 @@ Third-party data sources, each under its own licence:
 
 The replayed runs ship no source data: only timings, roles, outcomes and the released numbers shown for
 tracing, which are results computed from the sources above.
+
+## Kenya short-rains workflow replay
+
+The homepage links to [a recorded Kenya short-rains workflow](gallery/kenya-short-rains.html).
+This self-contained page has 13 grouped steps, the saved map and a downloadable
+[sanitised replay record](gallery/kenya-short-rains.json). It runs from local files without
+an API key, a server or a model call; its content security policy blocks network connections.
+The earlier chat export is labelled as in progress, while later saved records establish
+completion. This is a reconstructed account, not the raw transcript or a screenshot of the
+original pane. The advisory reviewer is explicitly marked as not run. Counts describe grid
+cells, not people or farms; matching results do not establish independent scientific validity.
+The map has identifying PNG text metadata removed, with pixels checked unchanged by the
+record author. This prototype is not for operational decisions.

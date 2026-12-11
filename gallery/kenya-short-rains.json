@@ -1,0 +1,146 @@
+{
+  "schema": "fenek-gallery-replay/1",
+  "title": "When did Kenya’s short rains begin?",
+  "recorded_on": "2026-12-11",
+  "mode": "recorded replay; no live execution",
+  "source": "Observed daily rainfall (CHIRPS)",
+  "outcome": "Released",
+  "counts": {
+    "onset": 20671,
+    "no_onset": 9457,
+    "missing": 2272,
+    "provisional": 0
+  },
+  "weekly_counts": [
+    2939,
+    3313,
+    823,
+    2078,
+    3869,
+    433,
+    1383,
+    5660,
+    173
+  ],
+  "weeks": [
+    "W36",
+    "W37",
+    "W38",
+    "W39",
+    "W40",
+    "W41",
+    "W42",
+    "W43",
+    "W44"
+  ],
+  "snapshot": {
+    "exported_at": "2026-12-11T16:39:19.367Z",
+    "state": "In progress"
+  },
+  "completion": {
+    "observed_at": "2026-12-11T16:41:57.103Z",
+    "state": "Completed; released result verified separately"
+  },
+  "display_map_sha256": "e924034678ef08276f75d716540b737596dafdf4d8a0f8adc44d5a6510071e84",
+  "display_map_note": "PNG text metadata removed for sharing; decoded pixels verified identical to the saved image.",
+  "events": [
+    {
+      "title": "Request captured",
+      "detail": "Prepare a map of the Kenya short-rains onset from observed rainfall.",
+      "outcome": "Recorded",
+      "elapsed_s": 0,
+      "time_source": "recorded"
+    },
+    {
+      "title": "Source checked",
+      "detail": "The source-data check completed successfully; the final record confirms the source stayed unchanged.",
+      "outcome": "Passed",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Privacy checks",
+      "detail": "Eight outgoing-message checks are recorded: six settled directly and two passed to larger checks. Both larger checks reported no personal information. Repeated checks are grouped here.",
+      "outcome": "Completed",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Scope checked",
+      "detail": "The request was classified as in scope and was not stopped.",
+      "outcome": "In scope",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Three goal checks agreed",
+      "detail": "Three independent interpretations agreed on the task and preserved all 11 requested fields.",
+      "outcome": "All three agreed; requested conditions retained",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Plan prepared",
+      "detail": "The recorded plan contains two steps: calculate rainfall onset, then draw the map.",
+      "outcome": "Two steps planned",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Advisory review",
+      "detail": "The optional advisory reviewer was not part of this build; the release record lists the role as dropped.",
+      "outcome": "Not run",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Approval recorded",
+      "detail": "The saved approval covers the requested goal and its permitted action.",
+      "outcome": "Approved",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Skill choices checked",
+      "detail": "Two next-skill checks are recorded: one settled directly and one was passed to a larger check. The recorded larger check selected the onset calculation.",
+      "outcome": "Completed",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Onset calculated",
+      "detail": "The onset calculation completed, followed by a successful artifact check.",
+      "outcome": "Completed",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Map created",
+      "detail": "The map-drawing step completed successfully.",
+      "outcome": "Completed",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Results verified",
+      "detail": "The onset and map verification records both passed. Checks cover provenance, recorded inputs and calculated-data replay; they do not establish source-observation truth or pixel-level correctness.",
+      "outcome": "Passed",
+      "elapsed_s": null,
+      "time_source": "not_recorded"
+    },
+    {
+      "title": "Released and saved",
+      "detail": "Code recorded a successful release, and the completed run records a successful publication to the viewer.",
+      "outcome": "Released",
+      "elapsed_s": 887.0,
+      "time_source": "recorded"
+    }
+  ],
+  "limits": [
+    "The export captured a running workflow. Completion is supported by later saved run and Desktop records.",
+    "The export omits part of the pane state. This is a reconstructed account, not a screenshot or complete transcript.",
+    "Cell counts describe the analysis grid, not people, farms, counties, or crop outcomes.",
+    "Matching earlier results is a reproducibility check, not independent scientific validation.",
+    "Prototype evaluation; not for operational decisions."
+  ]
+}

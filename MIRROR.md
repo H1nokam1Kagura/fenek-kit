@@ -12,8 +12,10 @@ meant to be kept in the private system's own release records, not here.
 ## What is here and what is not
 
 This repository is a clean-room illustration: the roles, contracts, stage order, gates and principles of the
-full system as its authors describe them, written from scratch as a small static page. No file and no code was copied from the full system.
-It is not a reduced copy of it and does not run its code.
+full system as its authors describe them, written from scratch as a small static page. No implementation code from the full system is included or run here.
+Separately labelled recorded replays include curated saved outputs from author-run workflows, including
+the Kenya short-rains map and its sanitised record. These are selected artifacts, not the engine,
+a complete transcript or independently verified evidence of the private system.
 
 ## Asking for access
 
