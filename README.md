@@ -1,11 +1,11 @@
 # Fenek Kit
 
-**One recorded run of a controlled agentic workflow, walked through step by step, with a short pre-read.**
+**Four historical recorded runs of a controlled agentic workflow, each walked through step by step, with a short pre-read.**
 Three pages:
 
-- **`runs.html`, the run.** One recorded run, step by step: who did each step and why (one sentence per step,
+- **`runs.html`, the runs.** Pick one of four recorded runs and follow it step by step: who did each step and why (one sentence per step,
   built from the record), where the run was (request and plan, approval, calculation, checks, release or hold),
-  and why the result was released or held. Four runs to pick from; the authors report they were recorded on the
+  and why the result was released or held. The authors report they were recorded on the
   full system with live models and sanitised. The page plays the stored records back; it does not recompute
   them. The full workflow diagram and every recorded row are one click away.
 - **`index.html`, the pre-read.** Six tabs, one idea each, so the run makes sense: **Who decides**, **Model
@@ -20,7 +20,7 @@ About: Fenek Kit is a public, from-scratch illustration of Fenek. The implementa
 authorized evaluation snapshot (a curated export without history, not every internal component and not
 necessarily the latest build) is available on request through the private mirror (see [MIRROR.md](MIRROR.md)).
 
-> **Recorded run (replayed, not live)** and **Scripted model replies, no live model.** Works locally without
+> **Recorded run (replayed, not live)** and, by default, **scripted model replies**. Works locally without
 > model calls by default. Only the optional sign-in (which contacts OpenRouter as soon as you press it, before Live mode is
 > ticked) and Live mode requests contact OpenRouter.
 
@@ -193,7 +193,7 @@ goal, bound to a fingerprint (in this demo that approval is simulated: you choos
 | Path | What it is |
 |---|---|
 | `index.html`, `js/tabs.js`, `js/tiers.js`, `js/app.js` | The pre-read: its tabs, the tier list and the fault simulator. |
-| `runs.html` | One recorded run, step by step. |
+| `runs.html` | The four recorded runs, step by step. |
 | `examples.html` | The worked examples: maize comparison, index cover, toy economic impact. |
 | `css/style.css` | The styles for all three pages. |
 | `data/runs.js` | The recorded runs, as data. |
