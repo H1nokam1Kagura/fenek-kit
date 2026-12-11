@@ -1,0 +1,4 @@
+# Keep LF on every checkout: the pre-read fingerprint example hashes the page text exactly.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
