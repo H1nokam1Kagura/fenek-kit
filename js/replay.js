@@ -396,5 +396,11 @@
   }
 
   if (!M || !RUNS.length) { emptyState(); return; }
-  drawDiagram(); legend(); buildGallery(); wire(); select(0);
+  drawDiagram(); legend(); buildGallery(); wire();
+  function selectFromAddress() {
+    const i = window.FenekReplayLink ? window.FenekReplayLink.index(window.location ? window.location.search : "", RUNS) : 0;
+    pick(i);
+  }
+  selectFromAddress();
+  if (window.addEventListener) window.addEventListener("popstate", selectFromAddress);
 })();

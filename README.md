@@ -331,3 +331,7 @@ original pane. The advisory reviewer is explicitly marked as not run. Counts des
 cells, not people or farms; matching results do not establish independent scientific validity.
 The map has identifying PNG text metadata removed, with pixels checked unchanged by the
 record author. This prototype is not for operational decisions.
+
+## Recipe gallery
+
+[Start with a question](gallery/index.html): three questions, each with one canonical recorded example: rainfall onset, dry spells and livestock heat. See [settings and replay limits](docs/recipe-gallery.md).
