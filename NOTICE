@@ -1,0 +1,22 @@
+Fenek Kit: an interactive illustration of the Fenek controlled agentic workflow
+Copyright 2026 H1nokam1Kagura
+
+The code in this repository is licensed under the Apache License, Version 2.0 (LICENSE).
+
+This repository contains no third-party code and has no runtime or test dependencies beyond a web browser
+and, for the tests, Node.js.
+
+The Apache License covers the code only, not data.
+
+Original synthetic data, invented for this demo, dedicated to the public domain under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/):
+- Toy rainfall season (js/engine.js).
+- Synthetic maize seasons (data/maize-synthetic.js). County names are real; the rounded town-marker coordinates
+  are public facts from the sources named in README.md, not part of the invented data.
+- Synthetic social accounting matrix (data/sam-synthetic.js).
+
+Third-party data sources, each under its own licence (CC0 above covers none of them):
+- CHIRPS daily rainfall (Climate Hazards Center, UC Santa Barbara): public domain (CC0 waiver); Funk, C. et al. (2015), Scientific Data 2, 150066, doi:10.1038/sdata.2015.66.
+- ECMWF open data, IFS ensemble forecast (ECMWF): CC BY 4.0, doi:10.21957/open-data.
+- Gridded Livestock of the World (GLW3), cattle 2010 (Gilbert, M. et al.): CC0 1.0, doi:10.7910/DVN/GIVQ75.
+The recorded runs in data/runs.js contain no source data, only results derived from these sources.

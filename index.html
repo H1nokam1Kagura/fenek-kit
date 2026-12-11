@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://openrouter.ai; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Fenek Kit: a pre-read for the recorded runs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#tabs">Skip to the pre-read</a>
+  <header class="top">
+    <div>
+      <h1>Fenek Kit: a pre-read for the recorded runs</h1>
+      <p class="sub">Six tabs, one idea each. Read them in order, then watch a recorded run step by step.</p>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Pre-read">
+    <button type="button" role="tab" id="tabbtn-decide" aria-controls="tab-decide" aria-selected="true">1. Who decides</button>
+    <button type="button" role="tab" id="tabbtn-tiers" aria-controls="tab-tiers" aria-selected="false" tabindex="-1">2. Model tiers</button>
+    <button type="button" role="tab" id="tabbtn-approval" aria-controls="tab-approval" aria-selected="false" tabindex="-1">3. Approving the goal</button>
+    <button type="button" role="tab" id="tabbtn-whatif" aria-controls="tab-whatif" aria-selected="false" tabindex="-1">4. Checks</button>
+    <button type="button" role="tab" id="tabbtn-unresolved" aria-controls="tab-unresolved" aria-selected="false" tabindex="-1">5. Unresolved</button>
+    <button type="button" role="tab" id="tabbtn-system" aria-controls="tab-system" aria-selected="false" tabindex="-1">6. The whole system</button>
+  </div>
+
+  <div id="tab-decide" role="tabpanel" aria-labelledby="tabbtn-decide">
+    <main class="decide">
+      <h2 class="task-h">Who handles a task, and who authorizes it?</h2>
+      <p class="task-sub">People authorize preferences, spending and irreversible actions. Within an authorized workflow, code executes rules; models provide interpretations or classifications.</p>
+      <p class="mode-label" role="note">Illustrative teaching ladder: fixed examples, not a live router; nothing in this tab calls a model</p>
+      <p>Pick a task. The questions run in order and the first "yes" says who handles it: code for anything typed with an exact rule;
+        a small classification model (System 1) for a short, frequent closed choice over free text, where it observes and code acts;
+        a larger language model, the smallest that is enough, for open-ended language. No model authorizes anything.</p>
+      <h3 id="decide-pick-h">Who handles this task?</h3>
+      <div id="decide-app"></div>
+    </main>
+  </div>
+  <div id="tab-tiers" role="tabpanel" aria-labelledby="tabbtn-tiers" hidden>
+    <main class="decide">
+      <h2 class="task-h">Each step names its actor: a person, code, or a model of a stated size</h2>
+      <p class="task-sub">A run uses models of different sizes (model capability levels, called tiers). The aim is to give each step to the smallest model that is enough. People authorize the goal, spending and irreversible actions; code enforces those permissions and the rules; no model authorizes anything.</p>
+      <p class="mode-label" role="note">The actor badges used on the run page; no model is called here</p>
+      <ul id="tiers-list" class="p-legend pr-tiers"></ul>
+      <p>When the small classification model (System 1) is unsure, code defers that one step to a larger model and the run carries on. When it observes possibly personal information in an outgoing message, code stops the send, and that block is final.</p>
+      <p class="help">The tiers are roles, not particular models. As of December 2026 the authors report that, in the full system, REASONING runs on Claude Opus, WORKHORSE on Claude Sonnet, EFFICIENT on Claude Haiku, and System 1 on MD1.1, a small typed-decision model available publicly through OpenRouter; each role has been run on other models in testing and can be swapped. In this page's optional Live mode, every simulated role uses the one model you pick.</p>
+    </main>
+  </div>
+  <div id="tab-approval" role="tabpanel" aria-labelledby="tabbtn-approval" hidden>
+    <main class="decide">
+      <h2 class="task-h">The person approves the exact goal, and no calculation runs without that approval</h2>
+      <p class="task-sub">Choosing a workflow and approving its goal are two separate steps, and both belong to a person.</p>
+      <p class="mode-label" role="note">Explanation only: nothing in this tab runs</p>
+      <ol class="pr-steps">
+        <li>A person chooses one workflow and states the request.</li>
+        <li>Three goal compilers (models) each turn the request into a structured goal, independently. Code requires the three goals to be identical, then fixes the agreed goal with a fingerprint: a short code computed from its exact content.</li>
+        <li>The person approves exactly that goal, quoted by its fingerprint.</li>
+        <li>Code checks that the approval quotes the same fingerprint. If the goal changed after approval, the fingerprint no longer matches and no calculation runs.</li>
+      </ol>
+      <figure class="goal-example">
+        <figcaption>An invented example, not from a recorded run (the recorded runs' goals were removed before publication):</figcaption>
+        <pre id="goal-example-text">{
+  &quot;track&quot;: &quot;rainfall onset&quot;,
+  &quot;area&quot;: &quot;one invented county&quot;,
+  &quot;input&quot;: &quot;daily rainfall, mm per day&quot;,
+  &quot;rule&quot;: &quot;onset = first day of the first 3-day window totalling at least 20 mm&quot;,
+  &quot;period&quot;: &quot;season days 1 to 120&quot;,
+  &quot;output&quot;: &quot;onset day for each grid cell&quot;
+}</pre>
+        <p>Fingerprint: <code id="goal-example-fp">4ce71440dfc3</code> (this display shows the first 12 characters of the SHA-256 hash of the goal text above; a changed goal gives a different fingerprint).</p>
+        <p>The person's approval: <q>Approve goal 4ce71440dfc3.</q> Code then checks that 4ce71440dfc3 is still the fingerprint of the goal it is about to run.</p>
+      </figure>
+      <p>In the recorded run, watch for the step where the person approved the exact goal: only after it did the calculation start. In the fault simulator (tab 4), the fault "The goal is edited after approval" shows the refusal.</p>
+    </main>
+  </div>
+  <div id="tab-whatif" role="tabpanel" aria-labelledby="tabbtn-whatif" hidden>
+  <div class="replay-head">
+    <h2 class="task-h">A check (gate) is code that stops a step that breaks a rule. Inject a fault: which check stops it?</h2>
+    <p id="mode-label" class="mode-label" role="status">This run: scripted model replies (the default). Optional Live mode sends some steps to a real model.</p>
+    <p class="help">A toy rainfall question on synthetic data. Pick a fault, press Run, then step through. Model replies are pre-written unless you switch on Live mode.</p>
+  </div>
+  <main class="layout">
+    <section class="controls" aria-labelledby="controls-h">
+      <h2 id="controls-h">Set up the run</h2>
+      <form id="inputs">
+        <fieldset>
+          <legend>Question</legend>
+          <div id="questions"></div>
+        </fieldset>
+        <label for="threshold">Rainy-season start rule: first 3-day total of at least <output id="threshold-out" for="threshold">20</output> mm</label>
+        <input type="range" id="threshold" min="0" max="3" step="1" value="1" aria-describedby="threshold-help">
+        <p id="threshold-help" class="help">Choices: 15, 20, 25 or 30 mm.</p>
+
+        <label for="tier">Model capability level (tier) the planner starts on, simulated</label>
+        <select id="tier"></select>
+
+        <label for="system1">Small classification model (System 1) at the verification step</label>
+        <select id="system1">
+          <option value="confident">Confident (code acts on it)</option>
+          <option value="unsure">Unsure (code defers the step to the verifier)</option>
+          <option value="flags">Reports a mismatch: code blocks the result</option>
+        </select>
+
+        <label for="human">Simulated approval of this exact request</label>
+        <select id="human">
+          <option value="approve">Approve the exact goal</option>
+          <option value="decline">Decline</option>
+        </select>
+
+        <label for="fault">Simulator: inject a fault</label>
+        <select id="fault">
+          <option value="none">No fault</option>
+          <option value="compiler-drops-threshold">One compiler drops the threshold</option>
+          <option value="goal-edited-after-approval">The goal is edited after approval</option>
+          <option value="stored-result-tampered">The stored result is tampered with</option>
+        </select>
+
+        <button type="button" id="run" class="primary">Run</button>
+        <p id="run-status" class="help run-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <details id="live" class="live">
+        <summary>Live mode (optional)</summary>
+        <p>Off by default. Agent steps then send requests to a real model through OpenRouter, from your browser, with your own key; each reply is labelled live, or scripted fallback when a call fails or is not made. System 1 stays scripted. The tiers stay simulated: every rung calls the one model you pick. Every live reply still goes through the same gates. Signing in contacts OpenRouter straight away, before Live mode is ticked. This build was not tested against the live service.</p>
+        <p class="limits">Limits: at most <span id="cap">10</span> calls per page load, 300 output tokens each, 20 s timeout. The key stays in this page's memory only; reload to forget it.</p>
+        <label for="model">Model</label>
+        <select id="model"></select>
+        <button type="button" id="signin">Sign in with OpenRouter</button>
+        <p id="signin-note" class="help"></p>
+        <label for="key">Or paste an OpenRouter key</label>
+        <input type="password" id="key" autocomplete="off" spellcheck="false">
+        <div class="row">
+          <button type="button" id="use-key">Use this key</button>
+          <button type="button" id="forget-key">Forget key</button>
+        </div>
+        <label class="check"><input type="checkbox" id="live-on"> Use live mode for the next run</label>
+        <p id="live-counter" class="counter" aria-live="polite">live calls used 0/10</p>
+      </details>
+
+    </section>
+
+    <section class="stage" aria-labelledby="diagram-h">
+      <h2 id="diagram-h">Who acts</h2>
+      <svg id="diagram" viewBox="0 0 680 350" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">Architecture of the workflow</title>
+        <desc id="diagram-desc">Six parts. A human asks and authorizes. Model agents (compilers, planner, reviewer, verifier) propose, served by EFFICIENT, WORKHORSE and REASONING model tiers. System 1 is a fast pinned observer at one declared point; code acts on its observation. The controller is deterministic code in the middle: it owns the stage order, the gates, the replay and the release. The controller runs the scientific skill. The grader and simulator check the run.</desc>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+        </defs>
+        <g class="edges">
+          <line x1="100" y1="80" x2="200" y2="180" marker-end="url(#arrow)"/>
+          <line x1="340" y1="140" x2="340" y2="180" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          <line x1="580" y1="80" x2="480" y2="180" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          <line x1="220" y1="240" x2="220" y2="280" marker-end="url(#arrow)"/>
+          <line x1="460" y1="280" x2="460" y2="240" class="dashed" marker-end="url(#arrow)"/>
+        </g>
+        <g class="node" id="node-human" data-node="human"><rect x="20" y="20" width="160" height="60" rx="8"/><text x="100" y="46">Human</text><text x="100" y="66" class="small">asks, authorizes</text></g>
+        <g class="node" id="node-agents" data-node="agents"><rect x="240" y="20" width="200" height="60" rx="8"/><text x="340" y="46">Agents (models)</text><text x="340" y="66" class="small">compilers, planner, reviewer, verifier</text></g>
+        <g class="node tiers" id="node-tiers" data-node="tiers"><rect x="240" y="92" width="200" height="44" rx="8"/><text x="340" y="119" class="small">tiers: EFFICIENT to REASONING</text></g>
+        <g class="node" id="node-system1" data-node="system1"><rect x="500" y="20" width="160" height="60" rx="8"/><text x="580" y="46">System 1</text><text x="580" y="66" class="small">observes; code acts</text></g>
+        <g class="node" id="node-controller" data-node="controller"><rect x="120" y="180" width="440" height="60" rx="8"/><text x="340" y="206">Controller (deterministic code)</text><text x="340" y="226" class="small">stage order, gates, fingerprint, replay, release</text></g>
+        <g class="node" id="node-skill" data-node="skill"><rect x="120" y="280" width="200" height="56" rx="8"/><text x="220" y="304">Scientific skill</text><text x="220" y="324" class="small">toy rainfall-onset rule</text></g>
+        <g class="node" id="node-grader" data-node="grader"><rect x="360" y="280" width="200" height="56" rx="8"/><text x="460" y="304">Grader and simulator</text><text x="460" y="324" class="small">inject faults, check outcome</text></g>
+      </svg>
+      <p id="acting" class="acting" aria-live="polite"></p>
+
+      <h2 id="track-h">Stages</h2>
+      <ol id="track" class="track" aria-labelledby="track-h"></ol>
+    </section>
+
+    <section class="panel" id="step-panel" tabindex="-1" aria-labelledby="step-title">
+      <div class="nav">
+        <button type="button" id="first" aria-label="First step" title="First step">&laquo;</button>
+        <button type="button" id="prev">&larr; Back</button>
+        <span id="pos" aria-live="polite">Press Run to see the steps</span>
+        <button type="button" id="next">Next &rarr;</button>
+        <button type="button" id="last" aria-label="Last step" title="Last step">&raquo;</button>
+      </div>
+      <p class="help">Keys: left and right arrows step back and forward; Home and End jump.</p>
+      <p class="stage-name" id="step-stage"></p>
+      <h2 id="step-title">The step</h2>
+      <p id="step-actor" class="actor"></p>
+      <p id="step-detail"></p>
+
+      <div id="reply-box" class="reply" hidden>
+        <h3>Model reply</h3>
+        <div id="replies"></div>
+      </div>
+
+      <div class="grid2">
+        <div><h3>Allowed to</h3><ul id="allowed"></ul></div>
+        <div><h3>Not allowed to</h3><ul id="forbidden"></ul></div>
+      </div>
+
+      <div class="gate" id="gate-box">
+        <h3>Check (gate): <span id="gate-name"></span> <span id="gate-status" class="badge"></span></h3>
+        <ul id="gate-checks"></ul>
+      </div>
+
+      <div class="principle">
+        <h3>Design principle</h3>
+        <p><a id="principle-link" href="docs/principles.md"></a></p>
+        <p id="principle-line"></p>
+      </div>
+
+      <div id="outcome" class="outcome" hidden></div>
+    </section>
+  </main>
+  </div>
+
+  <div id="tab-unresolved" role="tabpanel" aria-labelledby="tabbtn-unresolved" hidden>
+    <main class="decide">
+      <h2 class="task-h">Unresolved is never a pass</h2>
+      <p class="task-sub">A required check ends as passed, failed or unresolved, and only a pass lets the run go on to release.</p>
+      <p class="mode-label" role="note">Explanation only: this tab computes nothing</p>
+      <ul class="pr-steps">
+        <li><strong>Passed (✓):</strong> the record shows the check met its rule.</li>
+        <li><strong>Failed (✗):</strong> the record shows the check stopped the run.</li>
+        <li><strong>Unresolved (?):</strong> the evidence is missing or not recognised. It is never counted as passed, and it stops the run before release.</li>
+      </ul>
+      <p>Two kinds of step are not required checks. When the small classification model (System 1) is unsure or unavailable, its observation is not a pass: code hands that step to a larger model's check instead. And the answer checks at the end of a recorded run are advisory: they record whether the written answer matches the result, but do not change the answer or the release. A held run releases nothing.</p>
+    </main>
+  </div>
+
+  <div id="tab-system" role="tabpanel" aria-labelledby="tabbtn-system" hidden>
+    <main class="decide">
+      <h2 class="task-h">How the parts fit together in the full system</h2>
+      <p class="task-sub">Models propose, code enforces the checks, and people authorize the work. Domains such as weather and agriculture plug into the same controller.</p>
+      <p class="mode-label" role="note">A diagram of the full system: these pages run only part of it</p>
+      <figure class="system-figure">
+        <img src="img/how-it-works.svg" width="2000" height="1460" alt="The full system in layers. 1: the person and assistant choose a recipe and state the goal. 2: a bound task contract freezes the goal and records authorization. 3: the controller plans and runs supported workflows, with privacy checks that can block outgoing sends. 4: release and answer, where code enforces the checks. Below, peer domains (weather, geo, agriculture, finance, and a planned impact domain) supply inputs and calculations. At the bottom, typed observations from a small model help larger models reason, with task-specific checks; unknown stays unknown.">
+        <figcaption>Solid outlines are the core flow; dashed outlines are optional or planned. The bottom line names the models each role runs on today; the design names roles, not models. In the four recorded runs, code made the release decision.</figcaption>
+      </figure>
+    </main>
+  </div>
+
+  <p class="pr-next"><a id="watch-run" href="runs.html">Now watch a run →</a></p>
+
+  <footer class="foot">
+    <p>The recorded run is sanitised playback of records the authors report from the full system (not included here). The fault simulator is an illustrative wireframe, written from scratch, on toy synthetic data. Separate from the runs: <a href="examples.html">worked examples on synthetic data</a> (a maize comparison, index cover, a toy economic impact). <a href="docs/README.md">Read the workflow overview</a> · <a href="docs/principles.md">Read the control rules</a> · <a href="MIRROR.md">About the full system and access to the private evaluation snapshot</a>. Apache License 2.0.</p>
+  </footer>
+
+  <script src="js/tabs.js"></script>
+  <script src="js/replay-model.js"></script>
+  <script src="js/tiers.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/principles.js"></script>
+  <script src="js/live.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/decide.js"></script>
+</body>
+</html>

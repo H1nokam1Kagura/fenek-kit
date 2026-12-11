@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Fenek Kit: four historical runs, step by step</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="runs-page">
+  <a class="skip" href="#story">Skip to the run</a>
+  <header class="rn-top">
+    <p class="rn-brand"><strong>Fenek Kit</strong> · four historical runs, step by step</p>
+    <a class="rn-back" href="index.html">New here? Read the pre-read</a>
+  </header>
+
+  <div id="tab-replay" class="rn-page">
+    <div class="rn-prov">
+      <p class="mode-label" role="status">Recorded run (replayed, not live)</p>
+      <p class="help">Historical records: four runs of earlier tested configurations of the full system (not included here), sanitised by the authors. They show how the pattern behaved then; they are not results of the current build. This page plays them back; it does not rerun the analysis or verify the records. The records report whether each check passed or stopped; each check's criteria and evidence are not published here. A matching replay shows the calculation reproduces, not that its scientific assumptions are right.</p>
+    </div>
+
+    <section class="rn-head" aria-labelledby="rp-title">
+      <div class="rn-pick">
+        <span id="gallery-h" class="rn-pick-label">Recorded run:</span>
+        <div id="rp-gallery" class="gallery" role="radiogroup" aria-labelledby="gallery-h"></div>
+      </div>
+      <p class="rn-kicker"><span id="rp-title"></span> · <span id="rp-adds-short"></span></p>
+      <h1 id="rp-request" class="rn-question"></h1>
+      <p class="rn-outcome"><span id="rp-outcome" class="rn-outcome-pill"></span> <span id="rp-outcome-text"></span></p>
+      <details class="rn-more">
+        <summary>About this run: what it used, and how long it took</summary>
+        <dl class="facts">
+          <dt>What this analysis type (track) uses</dt><dd id="rp-adds"></dd>
+          <dt>Data</dt><dd id="rp-data"></dd>
+          <dt>Calculation tools (skills)</dt><dd id="rp-skills"></dd>
+          <dt>Approved goal, its fingerprint and the released result</dt><dd>Not published in these records: the sanitised records keep what each step did and its outcome, not the goal text, the fingerprint value or the released map or figures.</dd>
+        </dl>
+        <p id="rp-duration" class="help"></p>
+        <p class="help">Sanitised before publication: no model names, prompts, replies, confidence values, costs or internal labels. A time marked ~ in the step log was inferred from neighbouring records.</p>
+      </details>
+    </section>
+
+    <section id="story" class="rn-story" aria-labelledby="story-h">
+      <h2 id="story-h" class="sr">What happened, step by step</h2>
+      <div class="nav rn-controls" role="group" aria-label="Playback controls">
+        <button type="button" id="rp-start" aria-label="First step" title="First step">&laquo;</button>
+        <button type="button" id="rp-back">&larr; Back</button>
+        <button type="button" id="rp-play" class="rn-play" aria-pressed="false">Play</button>
+        <button type="button" id="rp-fwd">Next &rarr;</button>
+        <button type="button" id="rp-end" aria-label="Last step" title="Last step">&raquo;</button>
+        <label for="rp-speed" class="inline">Pace</label>
+        <select id="rp-speed"><option value="0.6">slow</option><option value="1" selected>normal</option><option value="2.5">fast</option></select>
+        <span id="rp-pos" class="rn-pos" aria-live="off"></span>
+        <label class="check rn-all"><input type="checkbox" id="rp-all"> Show all steps</label>
+        <button type="button" id="rp-tour-start">Guided tour</button>
+      </div>
+      <ol id="rp-stages" class="rn-stages" aria-label="Where the run was"></ol>
+      <div class="rn-narrative" aria-live="polite">
+        <p id="rp-prev2" class="rn-prev"></p>
+        <p id="rp-prev1" class="rn-prev"></p>
+        <p id="rp-now" class="rn-now"></p>
+        <details id="rp-tech" class="rn-tech"><summary>Technical record</summary><p id="rp-record"></p><p id="rp-why" class="rn-why"></p></details>
+      </div>
+      <details class="rn-key" open><summary>What the badges mean</summary><ul id="rp-legend" class="p-legend"></ul></details>
+      <div id="rp-tour" class="tour" role="region" aria-labelledby="rp-tour-pos" hidden>
+        <p id="rp-tour-pos" class="tour-pos"></p>
+        <p id="rp-tour-text" aria-live="polite"></p>
+        <div class="nav"><button type="button" id="rp-tour-back">Back</button> <button type="button" id="rp-tour-next" class="rn-play">Next</button> <button type="button" id="rp-tour-end">End tour</button></div>
+      </div>
+    </section>
+
+    <details class="rn-diagram">
+      <summary>Show the full workflow diagram</summary>
+      <svg id="rp-diagram" viewBox="0 0 760 500" role="img" aria-labelledby="rp-diagram-title rp-diagram-desc">
+        <title id="rp-diagram-title">The workflow, redrawn</title>
+        <desc id="rp-diagram-desc">Fifteen boxes. Top row: the person choosing the workflow, the outgoing privacy check, the scope check and the run's source data. Second row: three goal compilers, the planner, the optional advisory reviewer and the next-skill choice. In the middle, the controller: deterministic code that owns the stage order and the checks, and reads and runs the calculation tools. Below: the person's approval of the exact goal, the calculation tools, the output checks, the recomputation check and verifier, the release, and the answer check. The box acting at the current step is outlined in the colour of its actor, and an arrow shows the hand-off from the previous box.</desc>
+        <defs><marker id="rp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead-live"/></marker></defs>
+        <g id="rp-boxes"></g>
+        <g id="rp-arrows"></g>
+      </svg>
+    </details>
+
+    <section class="rn-result" aria-labelledby="log-h">
+      <h2 id="log-h">Who did what, and what was released</h2>
+      <div class="pane">
+        <p id="pn-status" class="p-status"></p>
+        <p id="pn-checks" class="p-in"></p>
+        <div id="pn-final" class="p-final" hidden></div>
+        <p class="p-h" id="rp-tally-h">Who did what <span class="p-sub">(calls, tokens and seconds; no prices)</span></p>
+        <ul id="rp-tally" class="p-tally"></ul>
+        <div id="pn-trace-sec" hidden>
+          <p class="p-h" id="pn-trace-h">Inspect a reported value <span class="p-sub">(its source and checks)</span></p>
+          <p class="p-muted">Selected traced values: selected released numbers link to sanitised descriptions of the skill that computed them, the input they came from, the check, the recomputation the record reports, and the gate that released them. This is playback of stored records, not a recomputation, and not every released number is listed.</p>
+          <ul id="pn-numbers" class="p-numbers" aria-labelledby="pn-trace-h"></ul>
+          <ol id="pn-trace" class="p-trace" aria-live="polite"></ol>
+        </div>
+        <p class="p-muted">Advisory plan review was not used in these recorded runs. These records are observed here; nothing on this page drives a run.</p>
+      </div>
+    </section>
+
+    <details id="rp-log" class="rn-log">
+      <summary>Every recorded step, as logged (<span id="rp-log-count"></span>)</summary>
+      <ol id="rp-log-body" class="p-log"></ol>
+    </details>
+
+    <section class="rn-compare" aria-labelledby="compare-h">
+      <h2 id="compare-h">The four recorded runs side by side</h2>
+      <p class="help">Counts per recorded run. Code log entries include calculation tools, checks, the recorded replay, release, answer summaries and recorded skips, so they are not a count of distinct checks; no model is involved in them. The small classification model (System 1) only observes; code acts. A deferred step went to a larger model and the run carried on. REASONING, WORKHORSE and EFFICIENT are model capability levels (tiers).</p>
+      <div class="table-wrap">
+        <table class="compare" aria-labelledby="compare-h">
+          <thead><tr><th scope="col">Run</th><th scope="col">Person</th><th scope="col">Code log entries</th><th scope="col">System 1: code acted on it</th><th scope="col">System 1: step deferred</th><th scope="col">REASONING</th><th scope="col">WORKHORSE</th><th scope="col">EFFICIENT</th><th scope="col">Outcome</th></tr></thead>
+          <tbody id="rp-compare-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section id="data-credits" class="credits" aria-labelledby="data-credits-h">
+    <h2 id="data-credits-h">Data sources and credits</h2>
+    <p>The recorded runs used these public datasets. This page holds sanitised step records and reported check outcomes from those runs; it holds none of the source data and none of the released maps or figures.</p>
+    <ul>
+      <li><strong>CHIRPS daily rainfall</strong> (rainfall onset, dry-spell and privacy-hold runs). Climate Hazards Center, UC Santa Barbara. Funk, C., Peterson, P., Landsfeld, M., et al. (2015). The climate hazards infrared precipitation with stations: a new environmental record for monitoring extremes. <em>Scientific Data</em> 2, 150066. doi:10.1038/sdata.2015.66. Public domain (CC0 waiver).</li>
+      <li><strong>ECMWF open data, IFS ensemble forecast</strong> (livestock heat-stress run). Contains modified ECMWF open data. &copy; European Centre for Medium-Range Weather Forecasts (ECMWF), doi:10.21957/open-data. Licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0); ECMWF does not accept any liability for errors or omissions in the data or for any use made of it.</li>
+      <li><strong>Gridded Livestock of the World (GLW3), cattle 2010</strong> (livestock heat-stress run). Gilbert, M., Nicolas, G., Cinardi, G., et al. (2018). Global distribution data for cattle, buffaloes, horses, sheep, goats, pigs, chickens and ducks in 2010. <em>Scientific Data</em> 5, 180227. doi:10.1038/sdata.2018.227. Data: Harvard Dataverse, doi:10.7910/DVN/GIVQ75. CC0 1.0.</li>
+      <li><strong>Temperature-humidity index formula</strong> (livestock heat-stress run). National Research Council (1971). <em>A Guide to Environmental Research on Animals</em>. National Academy of Sciences, Washington, DC. The 72 cutoff used in the run has no identified source.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>Sanitised playback of records the authors report from the full system (not included here). <a href="index.html">Read the pre-read</a> · <a href="docs/README.md">Read the workflow overview</a> · <a href="MIRROR.md">About the full system and access to the private evaluation snapshot</a>. Apache License 2.0.</p>
+  </footer>
+
+  <script src="data/runs.js"></script>
+  <script src="js/replay-model.js"></script>
+  <script src="js/replay.js"></script>
+</body>
+</html>

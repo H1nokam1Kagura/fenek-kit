@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Fenek Kit: worked examples on synthetic data</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#tabs">Skip to the examples</a>
+  <header class="top">
+    <div>
+      <h1>Fenek Kit: worked examples</h1>
+      <p class="sub">Calculations on synthetic data, separate from the recorded runs; one point per tab. <a href="index.html">Back to the pre-read</a> · <a href="runs.html">Watch a recorded run</a></p>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Examples">
+    <button type="button" role="tab" id="tabbtn-maize" aria-controls="tab-maize" aria-selected="true">Maize comparison</button>
+    <button type="button" role="tab" id="tabbtn-cover" aria-controls="tab-cover" aria-selected="false" tabindex="-1">Index cover and basis risk</button>
+    <button type="button" role="tab" id="tabbtn-impact" aria-controls="tab-impact" aria-selected="false" tabindex="-1">Toy economic impact</button>
+  </div>
+
+  <div id="tab-maize" role="tabpanel" aria-labelledby="tabbtn-maize">
+    <main class="maize">
+      <h2 class="task-h">Do short- and long-duration maize meet the return target?</h2>
+      <p class="task-sub">A synthetic worked example: compare return on seasonal cost while checking whether each maize duration reaches maturity.</p>
+      <div class="mz-bar">
+        <label for="mz-county">Invented scenario, labelled by county</label>
+        <select id="mz-county"></select>
+        <span class="mz-bar-note"><span id="mz-season-count">10</span> invented seasons</span>
+      </div>
+      <p id="mz-disclosure" class="mode-label mz-disclaimer" role="note">Synthetic scenarios: not local estimates, not observations and not a real hindcast. No yield is inferred from rain or soil: yields are entered assumptions. Not advice. The engine is not run here: this page does the arithmetic.</p>
+      <p id="mz-error" class="mz-error" role="alert" hidden></p>
+      <noscript><p class="mz-error">The maize comparison needs JavaScript; with it off, nothing is calculated.</p></noscript>
+      <div id="mz-summaries" class="mz-summaries" aria-live="polite"><p class="help">Calculating…</p></div>
+      <p id="mz-rule" class="mz-rule"></p>
+      <p id="mz-rule-note" class="help"></p>
+      <details class="mz-how">
+        <summary>How the numbers are worked out</summary>
+        <ul>
+          <li><strong>Heat for growth (growing degree days, °C·days):</strong> each day adds (min(max(Tmin, 10), 30) + min(max(Tmax, 10), 30)) ÷ 2 − 10, using that day's minimum and maximum temperature clipped to 10–30 °C. The variety matures on the first season day the running total reaches its requirement. If a required temperature value is missing, the season is marked 'Cannot evaluate'; the example does not infer whether the crop matured.</li>
+          <li><strong>Revenue</strong> = yield (t/ha) × maize price (KES/t). <strong>Operating cost</strong> = seed + other operating costs.</li>
+          <li><strong>Interest</strong> = operating cost × share financed by the loan × annual rate × days to maturity ÷ 365 (simple interest). The loan pays for costs already counted, so its principal is not added again.</li>
+          <li><strong>Net profit</strong> = revenue − operating cost − interest. <strong>Return</strong> = net profit ÷ (operating cost + interest).</li>
+          <li><strong>Rule:</strong> a variety meets the target only if all seasons can be evaluated and at least 75% of them (8 of 10) mature with a return of 25% or more.</li>
+        </ul>
+      </details>
+
+      <section aria-labelledby="mz-assume-h">
+        <h2 id="mz-assume-h">Change the comparison</h2>
+        <p>Results update when you change an assumption. Kenyan shillings (KES) per hectare; illustrative values, not market data. Operating cost = seed + other costs; total seasonal cost = operating cost + loan interest. The index cover tab uses these same assumptions.</p>
+        <form id="mz-assumptions" class="mz-grid mz-grid3" novalidate>
+          <label>Maize price <span class="help">KES per tonne</span><input id="mz-price" type="number" min="0" step="500" value="35000"></label>
+          <label>Other operating costs <span class="help">KES per ha</span><input id="mz-other" type="number" min="0" step="500" value="38000"></label>
+          <label>Operating cost financed by the loan <span class="help">%</span><input id="mz-loan" type="number" min="0" max="100" step="5" value="50"></label>
+          <label><span id="mz-short-seed-label">Short duration, seed</span> <span class="help">KES per ha</span><input id="mz-short-seed" type="number" min="0" step="100" value="6500"></label>
+          <label><span id="mz-long-seed-label">Long duration, seed</span> <span class="help">KES per ha</span><input id="mz-long-seed" type="number" min="0" step="100" value="9500"></label>
+          <label>Simple interest rate <span class="help">% per year, charged until maturity</span><input id="mz-rate" type="number" min="0" step="1" value="12"></label>
+        </form>
+        <p id="mz-input-error" class="mz-error" role="alert" hidden></p>
+        <button type="button" id="mz-reset">Reset prices, costs and yields</button>
+      </section>
+
+      <section aria-labelledby="mz-years-h">
+        <h2 id="mz-years-h">Check or edit individual seasons <span id="mz-row-count" class="help"></span></h2>
+        <p>Edit any supplied yield to see the result change. A season that cannot be evaluated (missing temperature data, maturity not reached within the 180-day season, or a missing yield) says why, and is never counted as zero or as below target.</p>
+        <div class="table-wrap" tabindex="0" aria-label="Season-by-season table">
+          <table class="mz-table">
+            <thead><tr><th scope="col">Season</th><th scope="col">Supplied yield, t/ha</th><th scope="col">Days to maturity</th><th scope="col">Return on seasonal cost</th><th scope="col">Status</th></tr></thead>
+            <tbody id="mz-years"></tbody>
+          </table>
+        </div>
+      </section>
+      <p id="mz-status" class="help" role="status"></p>
+    </main>
+  </div>
+
+  <div id="tab-cover" role="tabpanel" aria-labelledby="tabbtn-cover" hidden>
+    <main class="maize">
+      <h2 class="task-h">How does illustrative index cover change the result, and what can it not tell you?</h2>
+      <p class="task-sub">The same invented seasons and assumptions as the maize comparison, without and with a toy index payout.</p>
+      <div class="mz-bar">
+        <label for="cv-county">Invented scenario, labelled by county</label>
+        <select id="cv-county"></select>
+      </div>
+      <p class="mode-label mz-disclaimer" role="note">Toy index payout rule on synthetic seasons: not an insurance product, not a priced premium and not advice.</p>
+      <p><strong>Basis risk:</strong> a payment does not establish a crop loss, and a crop loss does not guarantee a payment. Yields here are entered independently of the weather, so this example cannot measure how often either happens.</p>
+      <div id="cv-summaries" class="mz-summaries" aria-live="polite"><p class="help">Calculating…</p></div>
+      <p id="mz-ins-count" class="mz-rule"></p>
+      <section aria-labelledby="mz-ins-h">
+        <h2 id="mz-ins-h">Cover terms</h2>
+        <p id="mz-ins-rule"></p>
+        <details class="mz-how">
+          <summary>How the cover is worked out</summary>
+          <ul>
+            <li><strong>Trigger (drought):</strong> total rainfall over the window, first and last day included, is at or below the rain threshold, AND soil moisture stays at or below its threshold for at least the stated number of consecutive days inside the window. Excess wetness uses "at or above" for both.</li>
+            <li><strong>Payout</strong> = the fixed payout if triggered, otherwise 0. A missing rainfall or soil-moisture day in the window leaves the season unresolved: no payout is assumed either way.</li>
+            <li><strong>With cover:</strong> net profit = net profit without cover − premium + payout; return = that net profit ÷ (operating cost + interest + premium). The premium is paid upfront from cash, not financed.</li>
+          </ul>
+        </details>
+        <form id="mz-ins-form" class="mz-grid" novalidate>
+          <label>Index <select id="mz-ins-kind"><option value="drought">Drought</option><option value="excessWetness">Excess wetness</option></select></label>
+          <label>Premium <span class="help">KES per ha, an assumption, not a priced premium</span><input id="mz-ins-premium" type="number" min="0" step="100" value="2500"></label>
+          <label>Payout if triggered <span class="help">KES per ha</span><input id="mz-ins-payout" type="number" min="0" step="500" value="15000"></label>
+          <label>Window start <span class="help">season day, inclusive</span><input id="mz-ins-start" type="number" min="1" max="180" step="1" value="46"></label>
+          <label>Window end <span class="help">season day, inclusive</span><input id="mz-ins-end" type="number" min="1" max="180" step="1" value="65"></label>
+          <label>Rain threshold <span class="help">mm in the window</span><input id="mz-ins-rain" type="number" min="0" step="10" value="10"></label>
+          <label>Soil moisture threshold <span class="help">m³/m³, 0 to 1</span><input id="mz-ins-soil" type="number" min="0" max="1" step="0.01" value="0.1"></label>
+          <label>Consecutive soil days <span class="help">in the window</span><input id="mz-ins-days" type="number" min="1" step="1" value="15"></label>
+        </form>
+        <p id="mz-ins-error" class="mz-error" role="alert" hidden></p>
+        <button type="button" id="cv-reset">Reset cover terms</button>
+      </section>
+      <section aria-labelledby="cv-years-h">
+        <h2 id="cv-years-h">Season by season</h2>
+        <div class="table-wrap" tabindex="0" aria-label="Seasons without and with cover">
+          <table class="mz-table">
+            <thead><tr><th scope="col">Season</th><th scope="col">Index payout, KES/ha</th><th scope="col">Return without cover</th><th scope="col">Return with cover</th></tr></thead>
+            <tbody id="mz-ins-years"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="tab-impact" role="tabpanel" aria-labelledby="tabbtn-impact" hidden>
+    <main class="impact">
+      <h2 class="task-h">What does a toy economy model calculate from an assumed extra demand for maize?</h2>
+      <p class="mode-label" role="note">Toy recipe on a synthetic economy table; not real economic results</p>
+      <p id="im-label" class="help"></p>
+      <p>You enter an assumed extra demand for maize (an injection into the maize account, not an estimated planting or yield effect); a fixed recipe spreads it through a social accounting matrix (SAM: a table of
+        transactions between economic accounts) to output and household income. The plan is checked before anything
+        runs: a value outside the allowed range is refused and becomes a drafted request instead of a calculation. This
+        tab does not use the maize comparison's results.</p>
+      <p id="im-title" class="help"></p>
+      <ol id="im-steps" class="im-steps"></ol>
+      <p class="help" id="im-assumption"></p>
+      <p class="help">SAM used: <span id="im-sam"></span></p>
+      <div class="im-edit">
+        <label for="im-edit" id="im-edit-label"></label>
+        <input id="im-edit" type="text" inputmode="decimal" aria-describedby="im-edit-range" size="6">
+        <button type="button" id="im-run" class="primary-inline">Validate and run</button>
+        <p id="im-edit-range" class="help"></p>
+      </div>
+      <div id="im-out" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <section id="data-credits" class="credits" aria-labelledby="data-credits-h">
+    <h2 id="data-credits-h">Data sources and credits</h2>
+    <p>The seasons, weather, yields, prices and the social accounting matrix on this page are invented (CC0 1.0). County names are real, and each county's map marker is a rounded public town location, from: Kitale municipal board (kmcboard.transnzoia.go.ke); the UN Group of Experts on Geographical Names (UNGEGN) city entry for Nakuru (ungegn.un.org); a place record for Machakos (University of North Texas Libraries, linked to GeoNames).</p>
+  </section>
+
+  <footer class="foot">
+    <p>These examples compute on synthetic data in your browser; they do not run the engine and are not advice. <a href="index.html">Back to the pre-read</a> · <a href="MIRROR.md">About the full system</a>. Apache License 2.0.</p>
+  </footer>
+
+  <script src="js/tabs.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="data/sam-synthetic.js"></script>
+  <script src="js/impact-model.js"></script>
+  <script src="js/impact.js"></script>
+  <script src="data/maize-synthetic.js"></script>
+  <script src="js/maize-model.js"></script>
+  <script src="js/maize.js"></script>
+</body>
+</html>
