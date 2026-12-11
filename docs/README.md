@@ -118,3 +118,7 @@ deterministic calculations; it does not run System 1, a language model or a refe
 
 ---
 Fenek Kit v0.1.0. See [MIRROR.md](../MIRROR.md).
+
+## Recipe gallery
+
+[Open the gallery](../gallery/index.html); [settings and replay limits](recipe-gallery.md).
