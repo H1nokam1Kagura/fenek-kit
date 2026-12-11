@@ -10,7 +10,7 @@ installation can run.
 | **Geo** | Places and land: boundaries, land cover and areas. |
 | **Agriculture** | The domain formulas and how to read them, in two capability groups: **crops (agronomy)** and **livestock**. |
 | **Finance** | Financial analysis. |
-| **Impact** | What a result could mean beyond the analysis itself. |
+| **Impact** | Economy-wide effects of a change. |
 
 **Where two packs meet.** Weather supplies the inputs, and Agriculture owns the formulas and their reading.
 Predicting the maximum temperature is Weather. The temperature-humidity index (THI) and the livestock
