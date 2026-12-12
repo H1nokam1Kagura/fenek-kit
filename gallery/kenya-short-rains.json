@@ -142,5 +142,62 @@
     "Cell counts describe the analysis grid, not people, farms, counties, or crop outcomes.",
     "Matching earlier results is a reproducibility check, not independent scientific validation.",
     "Prototype evaluation; not for operational decisions."
-  ]
+  ],
+  "regional_comparison": {
+    "schema": "fenek-onset-definition-comparison/1",
+    "question": "How much does the onset definition change the answer in eastern Kenya?",
+    "area": "Eastern Kenya study box, 0.5–3°S and 36.9–39°E; 2,100 matching grid cells. Separate from the national result above.",
+    "input": "Same saved CHIRPS rainfall bytes, 1 September–25 November 2026; missing data preserved.",
+    "baseline": {
+      "definition": "AGRHYMET rolling variant",
+      "rule": "At least 25 mm over 10 days, confirmed by at least 20 mm over 20 days starting 10 days after the initial window starts; no dry-spell veto.",
+      "full_outcomes": {
+        "confirmed": 1714,
+        "no_onset": 386,
+        "censored": 0,
+        "missing": 0
+      },
+      "window": "Original search from 1 September; fully supported dates through 27 October."
+    },
+    "variant": {
+      "definition": "ICPAC OND variant",
+      "rule": "At least 20 mm over 3 days; reject a run of at least 7 consecutive days below 1 mm/day whose start falls within the next 20 days after the initial window starts.",
+      "full_outcomes": {
+        "confirmed": 1222,
+        "no_onset": 0,
+        "censored": 878,
+        "missing": 0
+      },
+      "window": "Search from 15 September for 90 days; fully supported dates through 30 October on these inputs."
+    },
+    "paired_subset": {
+      "window": "Both recorded confirmed dates fall within 15 September–27 October 2026.",
+      "statistics": {
+        "cells": 399,
+        "earlier": 0,
+        "same": 0,
+        "later": 399,
+        "median_days": 7.0,
+        "min_days": 3,
+        "max_days": 30
+      },
+      "delta": "ICPAC date minus AGRHYMET date; negative means earlier under ICPAC.",
+      "excluded_total": 1701,
+      "exclusion_flags": {
+        "confirmed_pair_with_early_date": 66,
+        "confirmed_pair_with_late_date": 792,
+        "either_missing": 0,
+        "either_censored": 878,
+        "either_no_onset": 386
+      },
+      "exclusion_note": "Reason flags can overlap. No-onset, censored and missing outcomes remain distinct in the full-outcome counts."
+    },
+    "limits": [
+      "This compares multiple scientific choices: rain threshold, wet-window length, confirmation/dry-spell veto and search start. It is not a calendar-only sensitivity test.",
+      "The baseline was not rerun from 15 September. Filtering its already recorded first-onset dates creates a selected subset; paired differences do not describe every cell or a counterfactual September-only run.",
+      "Each definition’s full-window outcome counts describe its own search and support requirements. Censored means unresolved, not no onset.",
+      "The ICPAC profile was separately qualified experimentally. This is not a forecast, planting recommendation, independent agronomic validation or controlled engine/model-cost comparison.",
+      "This agent-run comparison does not demonstrate native Desktop acceptance."
+    ]
+  }
 }
