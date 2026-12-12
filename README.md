@@ -334,4 +334,4 @@ record author. This prototype is not for operational decisions.
 
 ## Recipe gallery
 
-[Start with a question](gallery/index.html): four questions, each with one canonical recorded example: rainfall onset, dry spells, livestock heat and maize finance. See [settings and replay limits](docs/recipe-gallery.md).
+[Start with a question](gallery/index.html): six questions, each with one canonical recorded example: rainfall onset, dry spells, livestock heat, maize finance, soil moisture and forecast verification. See [settings and replay limits](docs/recipe-gallery.md).
