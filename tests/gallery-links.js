@@ -6,9 +6,9 @@ for(const q of ["","?run=missing","?run=../../secret","?run=%3Cscript%3E","?run=
 assert.strictEqual(runs[link.index("?other=x&run=dry-spells",runs)].id,"dry-spells");
 const root=path.resolve(__dirname,"..");
 for(const page of ["index.html","runs.html","README.md","docs/README.md","gallery/kenya-short-rains.html"])assert.ok(fs.readFileSync(path.join(root,page),"utf8").includes(page.startsWith("gallery/")?"Back to the recipe gallery":"gallery"));
-const html=fs.readFileSync(path.join(root,"gallery/index.html"),"utf8");assert.strictEqual((html.match(/class="card"/g)||[]).length,6);
-for(const href of ["kenya-short-rains.html","eastern-kenya-dry-spells.html","nakuru-cattle-heat.html","maize-duration-insurance.html","eastern-kenya-soil-moisture.html","kenya-forecast-verification.html","../runs.html?run=livestock-heat"])assert.ok(html.includes('href="'+href+'"'));
-for(const page of ["gallery/nakuru-cattle-heat.html","gallery/maize-duration-insurance.html","gallery/eastern-kenya-soil-moisture.html","gallery/kenya-forecast-verification.html"]){const s=fs.readFileSync(path.join(root,page),"utf8");assert.ok(s.includes("Back to the question gallery"));assert.ok(!/[\u00e2\u00c2][\u0080-\u20ff]/.test(s));}
+const html=fs.readFileSync(path.join(root,"gallery/index.html"),"utf8");assert.strictEqual((html.match(/class="card"/g)||[]).length,7);
+for(const href of ["kenya-short-rains.html","eastern-kenya-dry-spells.html","nakuru-cattle-heat.html","maize-duration-insurance.html","eastern-kenya-soil-moisture.html","kenya-forecast-verification.html","maize-maturity-window.html","../runs.html?run=livestock-heat"])assert.ok(html.includes('href="'+href+'"'));
+for(const page of ["gallery/nakuru-cattle-heat.html","gallery/maize-duration-insurance.html","gallery/eastern-kenya-soil-moisture.html","gallery/kenya-forecast-verification.html","gallery/maize-maturity-window.html"]){const s=fs.readFileSync(path.join(root,page),"utf8");assert.ok(s.includes("Back to the question gallery"));assert.ok(!/[\u00e2\u00c2][\u0080-\u20ff]/.test(s));}
 console.log("PASS canonical cards, allowlist, fallback and navigation");
 
 const dry=JSON.parse(fs.readFileSync(path.join(root,"gallery/eastern-kenya-dry-spells.json"),"utf8"));
