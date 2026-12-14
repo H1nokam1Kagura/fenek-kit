@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+<title id="title">Conceptual responsibilities and approval boundaries</title>
+<desc id="desc">A person defines and authorizes a goal. A domain pack owns recipes, data and an analysis manager. A reusable engine checks contracts and executes authorized work. Evidence supports a Build Measure Learn decision. Readiness, authorization and scientific validity are separate checks. This is a conceptual diagram, not a browser execution claim.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#334155"/></marker></defs>
+<rect width="1000" height="520" rx="16" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#0f172a" text-anchor="middle">
+<text x="500" y="35" font-size="22" font-weight="700">Responsibilities, not interchangeable approvals</text>
+<g stroke="#64748b" stroke-width="2" fill="#fff"><rect x="30" y="70" width="280" height="110" rx="10"/><rect x="360" y="70" width="280" height="110" rx="10"/><rect x="690" y="70" width="280" height="110" rx="10"/><rect x="195" y="260" width="610" height="105" rx="10"/></g>
+<g font-size="18" font-weight="700"><text x="170" y="103">Person</text><text x="500" y="103">Domain pack</text><text x="830" y="103">Reusable engine</text><text x="500" y="293">Evidence and Build–Measure–Learn</text></g>
+<g font-size="15"><text x="170" y="133">Defines the decision and scope</text><text x="170" y="156">Authorizes the exact work</text><text x="500" y="133">Recipes, methods and data</text><text x="500" y="156">Domain analysis manager</text><text x="830" y="133">Contracts, execution and checks</text><text x="830" y="156">Records results and refusals</text><text x="500" y="323">Compare against a named decision; retain, change or stop</text><text x="500" y="346">Software success does not establish scientific validity</text></g>
+<g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M310 125 H355"/><path d="M640 125 H685"/><path d="M830 180 V220 H500 V255"/></g>
+<text x="500" y="411" font-size="18">Ready to run ≠ authorized to run ≠ fit for the decision</text>
+<text x="500" y="446" font-size="15">Context capture ≠ permission to transmit · Options ≠ approval</text>
+<text x="500" y="483" font-size="14">Conceptual overview; historical replays and browser toys remain separately labelled.</text>
+</g></svg>
