@@ -26,6 +26,11 @@ necessarily the latest build) is available on request through the private mirror
 
 ## Quickstart
 
+For the distinction between historical examples and evolving implementations, see
+[responsibilities and approval boundaries](docs/evolution.md) and the
+[gallery maintenance and rerun proposals](docs/gallery-maintenance.md). These describe
+concepts and proposed comparisons, not newly executed results or a newly published engine release.
+
 1. Download or clone this repository.
 2. Open `index.html` in a browser (double-click it; no server, build step, install or key is needed) and read
    the six tabs in order.

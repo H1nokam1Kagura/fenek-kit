@@ -6,6 +6,9 @@ in this kit run only part of the system, and the four recorded runs do not exerc
 
 ## The idea in one line
 
+For a complementary view of shared engine and domain-pack responsibilities, see
+[Reading the kit as the system evolves](evolution.md). It does not replace the recorded-stage explanation here.
+
 A person asks and approves the exact goal; models turn the question into a request and a plan; code fixes the goal,
 runs the checks and releases the result. No model authorizes anything.
 
