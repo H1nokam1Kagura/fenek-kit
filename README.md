@@ -1,5 +1,102 @@
 # Fenek Kit
 
+**FENEK integrates data, scientific models and tools into workflows whose outputs
+and supporting evidence can be evaluated.** This public kit illustrates that approach;
+it does not run the full implementation. Start here for the intended users, a proposed
+evaluation task and the access required, then explore the recorded examples below.
+
+## Who FENEK is for
+
+The first implementation focus is **weather forecasting for meteorological services**:
+help an analyst assemble a forecast or verification product, inspect its evidence,
+and decide whether it is ready to release. The immediate next application is
+**agrometeorological advice for agriculture ministries, extension services and advisory
+providers**: turn weather evidence and explicit agronomic rules into guidance about
+planting, harvesting or spraying. These are intended workflows, not a claim that the
+public examples are validated operational advice.
+
+**Geospatial analysts** are another intended user group: combining spatial datasets,
+checking their alignment and meaning, and producing traceable analyses. Domain packs
+supply the scientific methods; the shared machinery coordinates and checks their use.
+
+## Why integration, simulation and grading matter
+
+FENEK's value is in composing and evaluating a solution as data, models and tools
+improve. Components should be replaceable: a weak imputation method should not force
+us to discard a useful onset definition. Ensembles must demonstrate added value;
+more models can also mean correlated errors or overfit weights.
+
+The **simulator** creates controlled cases and interventions, such as missing data,
+biased predictions, tool failures and changing conditions. The **grader** assesses
+the resulting behavior against explicit contracts, reference evidence and scientific
+criteria. The evaluation target spans five layers:
+
+- **Predictions:** skill, calibration, uncertainty and applicability.
+- **Answers:** supported claims, correct numbers and units, source links and caveats.
+- **Decisions:** outcomes relative to realistic alternatives, costs and timing constraints.
+- **Process:** reproducibility, leakage prevention, provenance, failure handling and recovery.
+- **Science:** suitable definitions, physical consistency, observational validity and interpretation.
+
+Verified components do not automatically produce a verified solution. Their units,
+time windows, spatial support and assumptions must agree, and the complete path from
+evidence to decision needs evaluation. The simulator and grader also need independent
+checks: unrealistic cases or incorrect reference answers can reward the wrong behavior.
+
+This is the design standard, not a claim that every layer is already validated.
+Software conformance, predictive skill and decision value require different evidence.
+Verification claims must state their tested scope; unresolved judgments remain unresolved.
+
+## A concrete proposed GCAM hackathon task
+
+**User:** a meteorological analyst supporting an agricultural extension officer.
+**Task:** for a specified Kenyan area and issue date, produce an onset and dry-spell
+assessment and a draft planting advisory for human review. Use an explicitly chosen
+onset definition, daily rainfall observations and an ensemble forecast available at
+that issue time. Report the probability of onset within a specified window, the risk
+of a subsequent dry spell, coverage limitations and the evidence behind each claim.
+Apply an agreed agronomic decision rule; if required evidence is inadequate, return
+a clear hold or unresolved result rather than invent advice.
+
+Participants would build or adapt a bounded component or workflow—such as a source
+adapter, onset definition, probability method or advisory step—and submit executable
+outputs and evidence for evaluation. The organizers must freeze the area, period,
+input versions, definitions, decision rule and rubric before scoring. This is a
+proposed task, not a completed benchmark or a published hackathon result.
+
+Compare three explicit baselines:
+
+| Baseline | What the comparison tests |
+|---|---|
+| A raw LLM given the question and the same evidence bundle | Whether the answer adds unsupported claims or misreads the evidence; this is an answer-quality baseline, not a forecast model. |
+| A generic coding/tool-calling agent with the same permitted tools, data and resource budget | Whether FENEK's composition and checks improve end-to-end reliability and evidence quality. |
+| A fixed scientific script using the same definitions and inputs | Whether the agentic workflow preserves numerical correctness while handling requests and failure cases the fixed workflow does not cover. |
+
+Separately compare predictive skill with climatology and the unmodified forecast.
+Use held-out observations and leakage checks, independent numerical references,
+controlled faults and repeated runs. Report correctness, unsupported claims,
+appropriate holds, recovery, latency and cost separately. A numerically correct onset
+calculation is not proof of better planting decisions; that needs agronomic review
+and decision-outcome evidence beyond the hackathon software test.
+
+## Access and clearance: public kit versus full evaluation
+
+| Activity | Requirements and external access |
+|---|---|
+| Read this kit and replay its saved examples | Browser and downloaded files; no credentials, model endpoint or external dataset access required. Replays do not recompute the original analysis. |
+| Run this kit's automated tests | Node 18 or later; no installed dependencies or network calls. |
+| Use the optional live toy demo | OpenRouter account/key and permission to send the demo prompts to the selected model. Sign-in itself contacts OpenRouter. See [Live mode](#live-mode-optional). This is not the full FENEK harness. |
+| Inspect the full implementation snapshot | An invitation to the private evaluation mirror; see [access instructions](MIRROR.md#asking-for-access). Repository access does not grant data or model access. |
+| Run the proposed scientific evaluation | A separately agreed inventory of executable skills/tools, model IDs and providers, dataset versions/licenses, endpoints, credentials, storage, execution permissions and data leaving the evaluator's environment. The frozen task manifest must specify these before a participant requests clearance. |
+
+Existing recorded examples used CHIRPS rainfall, ECMWF IFS ensemble forecasts and
+GLW3 livestock data; the toy economic example includes a Kenya social accounting
+matrix. Their uses and licenses are listed [below](#licence). They are examples,
+not a finalized dependency list for the proposed hackathon. This public kit neither
+provisions those services nor implies clearance to use them. The private snapshot
+may omit components or differ from the deployed system.
+
+## Explore the public demonstration
+
 **Four historical recorded runs of a controlled agentic workflow, each walked through step by step, with a short pre-read.**
 Three pages:
 
