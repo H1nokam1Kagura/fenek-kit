@@ -13,6 +13,9 @@ Public accounts, packages and galleries as of **16 December 2026**. GitHub is th
 | Hugging Face organization | [fenek-kit](https://huggingface.co/fenek-kit) | Established organization |
 | Hugging Face Space | [fenek-kit/gallery](https://huggingface.co/spaces/fenek-kit/gallery) | Public Static Space; deployed gallery |
 | Live Space app | [FENEK Run Gallery](https://fenek-kit-gallery.static.hf.space/) | Public recorded-run gallery |
+| Zenodo | [FENEK Kit v0.1.2](https://doi.org/10.5281/zenodo.25306492) | Archived release; checksum verified |
+
+Version DOI: `10.5281/zenodo.25306492`. All-version DOI: [10.5281/zenodo.25306491](https://doi.org/10.5281/zenodo.25306491).
 
 ## Domain family
 
