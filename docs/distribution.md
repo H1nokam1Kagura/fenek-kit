@@ -6,6 +6,8 @@ the [release page](https://github.com/H1nokam1Kagura/fenek-kit/releases) is the 
 The public kit and the private implementation have separate versions and access requirements.
 See [MIRROR.md](../MIRROR.md) for implementation access.
 
+See the [public footprint directory](public-footprint.md) for all live accounts, packages and galleries.
+
 ## Domain family
 
 These names identify parts of the FENEK family, not a claim that every domain has
@@ -47,8 +49,11 @@ invent predictions for new parameters.
   [source and usage](../crates/fenek/README.md). A fresh registry installation, replay
   and exact report/record hashes were verified on Linux; Windows build-helper execution
   was denied on the release host and is not claimed verified.
-- **Node:** [@fenek/replay source and usage](../packages/fenek-replay/README.md).
-  The `@fenek` npm organization is established; package publication is pending.
+- **Node:** [@fenek/replay 0.1.0 on npm](https://www.npmjs.com/package/@fenek/replay),
+  [source and usage](../packages/fenek-replay/README.md). Fresh registry installation,
+  Windows CLI replay and artifact verification passed.
+- **Hugging Face:** [FENEK Run Gallery](https://huggingface.co/spaces/fenek-kit/gallery),
+  a public Static Space serving the reviewed recorded replay.
 
 For the published Python package:
 
