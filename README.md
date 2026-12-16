@@ -1,9 +1,51 @@
 # Fenek Kit
 
-**FENEK integrates data, scientific models and tools into workflows whose outputs
-and supporting evidence can be evaluated.** This public kit illustrates that approach;
+**FENEK starts with consequential real-world decisions, decomposes them into
+scientific questions, and combines analysis and Earth observations into answers
+whose evidence, uncertainty and limits can be evaluated.** This public kit illustrates that approach;
 it does not run the full implementation. Start here for the intended users, a proposed
 evaluation task and the access required, then explore the recorded examples below.
+
+## Start with the decision
+
+The intended value is a defensible answer to a hard question. For an agricultural
+adviser supporting a farmer, that might be:
+
+- **"What variety should I plant?"** Compare locally available varieties against
+  season length, soil conditions, planting opportunities, costs and the farmer's
+  tolerance for risk.
+- **"Given the next three to four weeks' outlook, when should I organize my family
+  to help with planting?"** Compare feasible windows, soil readiness and false-start
+  risk with the family's availability and required notice. Preserve forecast
+  uncertainty and identify when to reassess instead of inventing a precise date.
+- **"Should I apply the fertilizer I already bought, wait, or split the application?"**
+  Assess agronomically appropriate options: moisture for uptake, crop stage,
+  fertilizer type, dose and placement, and potential crop injury or nutrient loss.
+  Consider rainfall timing and intensity, runoff and drainage, labor and the risk
+  of losing both a scarce input investment and the expected yield benefit.
+
+These are intended decision cases, not recommendations or claims that the public
+kit can already answer them. They guide the choice of scientific components:
+soil-moisture estimation, crop identification, crop physiology, forecast evaluation
+and economic analysis are useful when they resolve a consequential part of the
+question. Infrastructure makes those components executable; it does not establish
+that the resulting advice is sound.
+
+The workflow works backward from feasible actions and their consequences to the
+evidence needed to compare them. Each component should be independently testable
+and replaceable, while the complete answer retains source provenance, assumptions,
+uncertainty and the conditions under which it applies. An improved model fit is
+not, by itself, evidence of a better decision.
+
+**"Fail loudly" means making consequential gaps explicit.** Identify the missing
+evidence or failed check and exactly which conclusion it prevents. Preserve useful,
+supported parts of the answer, but do not silently substitute a default, treat an
+unknown as safe, or turn a weak forecast into confident advice. State what evidence
+would change the assessment and when it should be revisited.
+
+The simulator and grader must therefore test the full path from question to
+evidence to decision—including realistic alternatives, uncertainty, failure and
+potential downside—not only whether individual tools return correct numbers.
 
 ## Who FENEK is for
 
