@@ -1,28 +1,41 @@
-# Fenek Kit
+# FENEK Kit
 
-**FENEK integrates data, scientific models and tools into workflows whose outputs
-and supporting evidence can be evaluated.** This public kit illustrates that approach;
-it does not run the full implementation. Start here for the intended users, a proposed
-evaluation task and the access required, then explore the recorded examples below.
+**Turn weather and agriculture questions into analyses you can inspect.**
 
-For public links, citation and the `.met`, `.geo`,
-`.ag`, `.fin` and `.impact` naming/status map, see
-[Public identity and distribution](docs/distribution.md).
-The [public footprint directory](docs/public-footprint.md) lists our GitHub, PyPI, crates.io, npm and Hugging Face homes.
+FENEK helps analysts connect data, scientific models and tools, with sources,
+assumptions and checks visible alongside the result. This repository is the public
+kit: recorded examples, synthetic teaching tools, design documentation and small
+replay packages. The full implementation is private.
 
-## Who FENEK is for
+**[Start with the examples](https://h1nokam1kagura.github.io/fenek-kit/)** ·
+[Browse nine questions](https://h1nokam1kagura.github.io/fenek-kit/gallery/index.html) · [How it works](https://h1nokam1kagura.github.io/fenek-kit/architecture.html)
 
-The first implementation focus is **weather forecasting for meteorological services**:
-help an analyst assemble a forecast or verification product, inspect its evidence,
-and decide whether it is ready to release. The immediate next application is
-**agrometeorological advice for agriculture ministries, extension services and advisory
-providers**: turn weather evidence and explicit agronomic rules into guidance about
-planting, harvesting or spraying. These are intended workflows, not a claim that the
-public examples are validated operational advice.
+| Your job | Start here | What to inspect |
+|---|---|---|
+| Assess a rainy season | [Kenya rainfall onset](https://h1nokam1kagura.github.io/fenek-kit/gallery/kenya-short-rains.html) | Saved map, onset definitions and missing-data treatment |
+| Assess livestock weather exposure | [Nakuru cattle heat](https://h1nokam1kagura.github.io/fenek-kit/gallery/nakuru-cattle-heat.html) | Forecast-member shares over eligible cattle areas; not animal impacts |
+| Evaluate a forecast | [Kenya rainfall verification](https://h1nokam1kagura.github.io/fenek-kit/gallery/kenya-forecast-verification.html) | Hits, misses and false alarms for one forecast and study region |
+| Evaluate a workflow or contribute a component | [Architecture walkthrough](https://h1nokam1kagura.github.io/fenek-kit/architecture.html) | Inputs, tool contracts, checks and unresolved outcomes |
 
-**Geospatial analysts** are another intended user group: combining spatial datasets,
-checking their alignment and meaning, and producing traceable analyses. Domain packs
-supply the scientific methods; the shared machinery coordinates and checks their use.
+## Try the public replay
+
+```sh
+python -m pip install fenek-met==0.1.0
+python -m fenek_met replay kenya-short-rains --output ./kenya-replay
+```
+
+Open `kenya-replay/report.html`. This exports a saved map and recorded workflow;
+it does not run a new model or use the private engine. [Node and Rust installation](docs/distribution.md#installable-recorded-replay)
+uses the same public example.
+
+For contribution or evaluation, start with one question, its data and methods,
+and the output you need. [Open a scoped issue](https://github.com/H1nokam1Kagura/fenek-kit/issues/new)
+or read [implementation access](MIRROR.md). Do not include private data or credentials.
+
+Recorded examples are not independently validated operational advice. Synthetic
+maize and finance demonstrations are [labelled separately](https://h1nokam1kagura.github.io/fenek-kit/examples.html).
+[Public project directory](docs/public-footprint.md) · [Citation](CITATION.cff) ·
+[Data attribution](NOTICE).
 
 ## Why integration, simulation and grading matter
 
@@ -110,7 +123,7 @@ Three pages:
   and why the result was released or held. The authors report they were recorded on the
   full system with live models and sanitised. The page plays the stored records back; it does not recompute
   them. The full workflow diagram and every recorded row are one click away.
-- **`index.html`, the pre-read.** Six tabs, one idea each, so the run makes sense: **Who decides**, **Model
+- **`architecture.html`, the pre-read.** Six tabs, one idea each, so the run makes sense: **Who decides**, **Model
   tiers**, **Approving the goal**, **Checks** (a scripted fault simulator on a toy question: inject a fault and
   see which check stops it) **Unresolved** (unresolved is never a pass) and **The whole system** (a diagram of the full system). It ends with "Now watch a run".
 - **`examples.html`, worked examples, separate from the runs.** **Maize comparison** (does short- or
@@ -134,7 +147,7 @@ For the distinction between historical examples and evolving implementations, se
 concepts and proposed comparisons, not newly executed results or a newly published engine release.
 
 1. Download or clone this repository.
-2. Open `index.html` in a browser (double-click it; no server, build step, install or key is needed) and read
+2. Open `architecture.html` in a browser (double-click it; no server, build step, install or key is needed) and read
    the six tabs in order.
 3. Press **Now watch a run**. On the run page, press **Play** (a few seconds per step) or **Next**, and read the
    sentence at the top: who did what, and why. Tick **Show all steps** to step through every recorded row.
@@ -317,7 +330,7 @@ goal, bound to a fingerprint (in this demo that approval is simulated: you choos
 
 | Path | What it is |
 |---|---|
-| `index.html`, `js/tabs.js`, `js/tiers.js`, `js/app.js` | The pre-read: its tabs, the tier list and the fault simulator. |
+| `architecture.html`, `js/tabs.js`, `js/tiers.js`, `js/app.js` | The pre-read: its tabs, the tier list and the fault simulator. |
 | `runs.html` | The four recorded runs, step by step. |
 | `examples.html` | The worked examples: maize comparison, index cover, toy economic impact. |
 | `css/style.css` | The styles for all three pages. |
@@ -428,7 +441,7 @@ tracing, which are results computed from the sources above.
 
 ## Kenya short-rains workflow replay
 
-The homepage links to [a recorded Kenya short-rains workflow](gallery/kenya-short-rains.html).
+The homepage links to [a recorded Kenya short-rains workflow](https://h1nokam1kagura.github.io/fenek-kit/gallery/kenya-short-rains.html).
 This self-contained page has 13 grouped steps, the saved map and a downloadable
 [sanitised replay record](gallery/kenya-short-rains.json). It runs from local files without
 an API key, a server or a model call; its content security policy blocks network connections.
@@ -441,7 +454,7 @@ record author. This prototype is not for operational decisions.
 
 ## Recipe gallery
 
-[Start with a question](gallery/index.html): nine questions, each with one canonical recorded example: rainfall onset, dry spells, livestock heat, maize finance, soil moisture, forecast verification, maize maturity, heavy rain and false starts. See [settings and replay limits](docs/recipe-gallery.md).
+[Start with a question](https://h1nokam1kagura.github.io/fenek-kit/gallery/index.html): nine questions, each with one canonical recorded example: rainfall onset, dry spells, livestock heat, maize finance, soil moisture, forecast verification, maize maturity, heavy rain and false starts. See [settings and replay limits](docs/recipe-gallery.md).
 
 ## Installable recorded replay
 

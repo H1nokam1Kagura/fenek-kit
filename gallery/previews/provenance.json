@@ -1,0 +1,18 @@
+{
+  "kenya-short-rains": {
+    "source": "gallery/kenya-short-rains.html",
+    "sha256": "e924034678ef08276f75d716540b737596dafdf4d8a0f8adc44d5a6510071e84",
+    "description": "Exact decoded saved image; no new scientific calculation or image alteration.",
+    "selection": "Matches gallery/kenya-short-rains.json display_map_sha256"
+  },
+  "nakuru-cattle-heat": {
+    "source": "gallery/nakuru-cattle-heat.html",
+    "sha256": "f0442d44157aedd618846213173237fd51131a36890fb4eee06a813ac5c3b8a3",
+    "description": "Exact decoded saved image; no new scientific calculation or image alteration."
+  },
+  "kenya-forecast-verification": {
+    "source": "gallery/kenya-forecast-verification.html",
+    "sha256": "86025df1f458740c4f0b718af61bef39e690234f239787b163ee132edcf17e9b",
+    "description": "Exact decoded saved image; no new scientific calculation or image alteration."
+  }
+}

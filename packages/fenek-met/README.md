@@ -1,5 +1,11 @@
 # fenek-met
 
+**Replay a recorded scientific workflow in Python.** Export the saved Kenya rainfall-onset report, inspect its artifacts, and verify their hashes.
+
+For developers and analysts evaluating FENEK’s public examples. This package replays recorded work; it does not run the private engine or produce a fresh forecast.
+
+[See the example gallery](https://h1nokam1kagura.github.io/fenek-kit/gallery/) · [What FENEK is for](https://h1nokam1kagura.github.io/fenek-kit/)
+
 A small, offline replay of a real FENEK workflow using artifacts already released
 in the [public gallery](https://h1nokam1kagura.github.io/fenek-kit/gallery/kenya-short-rains.html).
 No account, network, model download or runtime dependency is required.

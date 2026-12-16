@@ -16,6 +16,7 @@ jobs:
           node-version: '22'
       - run: node tests/run.js
       - run: node tests/gallery-links.js
+      - run: node tests/landing.js
   replay:
     name: Installed Python replay
     runs-on: ubuntu-latest
