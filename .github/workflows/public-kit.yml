@@ -29,3 +29,13 @@ jobs:
       - run: python -m pip install packages/fenek-met/dist/*.whl
       - run: python -m unittest discover -s packages/fenek-met/tests
       - run: fenek-met verify
+  rust:
+    name: Rust recorded replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked --manifest-path crates/fenek/Cargo.toml
+      - run: cargo package --locked --manifest-path crates/fenek/Cargo.toml
+      - run: cargo install --locked --path crates/fenek --root /tmp/fenek-installed
+      - run: /tmp/fenek-installed/bin/fenek replay kenya-short-rains --output /tmp/fenek-replay
+      - run: /tmp/fenek-installed/bin/fenek verify /tmp/fenek-replay

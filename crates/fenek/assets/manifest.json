@@ -1,0 +1,33 @@
+{
+  "files": {
+    "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "NOTICE": "81d5c2efe87dfc5e4b80f692e0db519a1a0e47e2f6afa7c54c2aa83413ff091b",
+    "record.json": "191f3fc32fe3df4bb56d6475432b59812f5f3c077d861b618ca1dc5526791865",
+    "report.html": "509120f5deea203d8387022e70e89f2637888334ebca324a60b65d5841974c3a"
+  },
+  "mode": "Recorded replay; no live execution",
+  "package": "fenek-met",
+  "schema": "fenek-replay-output/1",
+  "source": {
+    "commit": "b6cc4d22f9b464908baf14f3e1f495d57a2fa06d",
+    "files": {
+      "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "NOTICE": "81d5c2efe87dfc5e4b80f692e0db519a1a0e47e2f6afa7c54c2aa83413ff091b",
+      "kenya-short-rains.json": "191f3fc32fe3df4bb56d6475432b59812f5f3c077d861b618ca1dc5526791865",
+      "map.png": "e924034678ef08276f75d716540b737596dafdf4d8a0f8adc44d5a6510071e84"
+    },
+    "map_extraction": {
+      "method": "Decode embedded PNG whose SHA-256 matches record display_map_sha256",
+      "source_path": "gallery/kenya-short-rains.html",
+      "source_sha256": "fcac0b13336bd63d3091fb5759c36f65b2922cbde402516754aeb9cca68b17b6"
+    },
+    "repository": "https://github.com/H1nokam1Kagura/fenek-kit",
+    "schema": "fenek-public-artifacts/1",
+    "source_paths": {
+      "LICENSE": "LICENSE",
+      "NOTICE": "NOTICE",
+      "kenya-short-rains.json": "gallery/kenya-short-rains.json"
+    }
+  },
+  "version": "0.1.0"
+}
