@@ -24,7 +24,7 @@ jobs:
           docker build -t fenek-kit:check .
           docker run -d --name fenek-kit-check -p 127.0.0.1:8080:8080 fenek-kit:check
           trap 'docker logs fenek-kit-check; docker rm -f fenek-kit-check' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8080/ -o /tmp/index.html
+          curl --retry 10 --retry-all-errors --retry-delay 1 --fail http://127.0.0.1:8080/ -o /tmp/index.html
           cmp index.html /tmp/index.html
           for path in NOTICE LICENSE CITATION.cff docs/distribution.md gallery/index.html gallery/kenya-short-rains.json; do
             curl --fail "http://127.0.0.1:8080/$path" -o /tmp/public-kit-file
@@ -37,7 +37,7 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       packages: write
     steps:
       - uses: actions/checkout@v4
@@ -67,3 +67,14 @@ jobs:
         env:
           IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
         run: echo "Published ghcr.io/h1nokam1kagura/fenek-kit@$IMAGE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
+      - name: Attach public image archive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          docker pull "ghcr.io/h1nokam1kagura/fenek-kit@$IMAGE_DIGEST"
+          docker tag "ghcr.io/h1nokam1kagura/fenek-kit@$IMAGE_DIGEST" "fenek-kit:${RELEASE_TAG#v}"
+          docker save "fenek-kit:${RELEASE_TAG#v}" | gzip > fenek-kit-linux-amd64.tar.gz
+          sha256sum fenek-kit-linux-amd64.tar.gz > SHA256SUMS
+          gh release upload "$RELEASE_TAG" fenek-kit-linux-amd64.tar.gz SHA256SUMS --repo "$GITHUB_REPOSITORY"

@@ -45,7 +45,20 @@ docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/h1nokam1kagura/fenek-kit:0.1.1
 Open `http://localhost:8080`. The image serves static public files only; it does not
 run the private engine or fetch new scientific results. Use the release's immutable
 image digest when reproducibility matters. Availability is established by a successful
-release workflow; the README is not proof that an image was published.
+release workflow and an anonymous pull check; the README is not proof that an image
+was published or is publicly accessible. Images currently target Linux amd64.
+
+New GHCR packages initially have private visibility. Until the package owner enables
+public access in GitHub's package settings, download `fenek-kit-linux-amd64.tar.gz`
+and `SHA256SUMS` from the public release. Verify the archive checksum, then run:
+
+```sh
+docker load -i fenek-kit-linux-amd64.tar.gz
+docker run --rm -p 127.0.0.1:8080:8080 fenek-kit:0.1.1
+```
+
+This release-asset route does not require a GHCR login. The static source archive
+remains an alternative for users who do not use Docker.
 
 ## Registry ownership and future packages
 
