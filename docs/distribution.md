@@ -60,4 +60,3 @@ Use [CITATION.cff](../CITATION.cff) and include the release version or commit.
 Preserve [LICENSE](../LICENSE) and [NOTICE](../NOTICE), including separate data terms.
 Report public-kit problems through [GitHub issues](https://github.com/H1nokam1Kagura/fenek-kit/issues).
 Do not attach credentials, personal data or private implementation material.
-
