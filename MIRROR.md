@@ -6,7 +6,7 @@ component, and it is not necessarily the latest deployed build.
 
 ## Which version this is
 
-This repository is Fenek Kit **v0.1.0**. Which revision of the private system each public version describes is
+This repository is Fenek Kit **v0.1.1**. Which revision of the private system each public version describes is
 meant to be kept in the private system's own release records, not here.
 
 ## What is here and what is not
@@ -27,7 +27,7 @@ owner will reply and, where it fits, pass the request on to the people who grant
 The pages here can drift from the private system as it changes. The intended maintenance process (described
 here, not evidenced by a record in this repository):
 
-1. Each public version (here v0.1.0) is to be recorded, in the private release records, against the private
+1. Each public version (here v0.1.1) is to be recorded, in the private release records, against the private
    revision it describes.
 2. When the private system moves, its maintainers diff it from that recorded revision and list changes that touch
    a part described here: the stage order, the gates, the release rule, System 1's action policy, the cascade guard,

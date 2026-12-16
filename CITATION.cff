@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this public kit when referring to its illustrations or recorded examples. Cite the original data and model sources separately as described in NOTICE."
+type: software
+title: "FENEK Kit: evidence-traced scientific workflow illustrations"
+authors:
+  - name: "FENEK Kit contributors"
+version: 0.1.1
+date-released: 2026-12-16
+url: "https://h1nokam1kagura.github.io/fenek-kit/"
+repository-code: "https://github.com/H1nokam1Kagura/fenek-kit"
+license: Apache-2.0
+abstract: >-
+  An interactive public illustration of workflows that integrate data,
+  scientific models and tools with explicit contracts and supporting evidence.
+  Includes recorded examples and synthetic demonstrations. This kit does not
+  include or execute the full private FENEK implementation. The code license
+  does not replace the separate data and attribution terms in NOTICE.
+keywords:
+  - scientific-workflows
+  - provenance
+  - model-evaluation
+  - meteorology
+  - geospatial
+  - agriculture
