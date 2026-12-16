@@ -156,7 +156,7 @@ test("release bar: no numeric decision-model confidence or cutoff in the engine,
   }
   const numeric = /\bp\s*[:=]\s*\d|\bp=|\bcut\b\s*[:=(]|\(cut\b|"p"\s*:/;
   assert(numeric.test("at p=0.7 (cut 0.6)") && numeric.test('{ "p": 0.9 }'), "positive control");
-  for (const f of ["js/engine.js", "js/script.js", "js/live.js", "js/app.js", "index.html", "js/maize.js", "js/maize-model.js"]) assert(!numeric.test(read(f)), f);
+  for (const f of ["js/engine.js", "js/script.js", "js/live.js", "js/app.js", "architecture.html", "js/maize.js", "js/maize-model.js"]) assert(!numeric.test(read(f)), f);
   for (const system1 of E.SYSTEM1_MODES) {
     const r = await runWith({ system1 });
     const v = r.steps.find((s) => s.stage === "VERIFIED");
@@ -671,12 +671,12 @@ test("live: the key exchange times out, and network or JSON errors come back as 
 });
 
 test("the page contacts no host but openrouter.ai", () => {
-  for (const f of ["index.html", "js/app.js", "js/live.js", "js/engine.js", "js/script.js", "js/principles.js", "js/replay.js", "js/replay-model.js", "js/decide.js", "js/impact.js", "js/impact-model.js", "data/runs.js", "data/sam-kenya-2019.js", "css/style.css", "data/maize-synthetic.js", "js/maize-model.js", "js/maize.js"]) {
+  for (const f of ["architecture.html", "js/app.js", "js/live.js", "js/engine.js", "js/script.js", "js/principles.js", "js/replay.js", "js/replay-model.js", "js/decide.js", "js/impact.js", "js/impact-model.js", "data/runs.js", "data/sam-kenya-2019.js", "css/style.css", "data/maize-synthetic.js", "js/maize-model.js", "js/maize.js"]) {
     const urls = read(f).match(/https?:\/\/[^\s"'`)<>]+/g) || [];
     // The SVG namespace is an identifier for createElementNS, never fetched.
     for (const u of urls) assert(/^https:\/\/openrouter\.ai([\/;]|$)/.test(u) || u === "http://www.w3.org/2000/svg", f + " names " + u);
   }
-  assert(/connect-src https:\/\/openrouter\.ai;/.test(read("index.html")), "CSP limits connections");
+  assert(/connect-src https:\/\/openrouter\.ai;/.test(read("architecture.html")), "CSP limits connections");
   for (const f of ["runs.html", "examples.html"]) assert(/connect-src 'none';/.test(read(f)), f + ": CSP allows no connection at all");
   for (const f of ["runs.html", "examples.html", "js/tabs.js", "js/tiers.js"]) {
     const urls = read(f).match(/https?:\/\/[^\s"'`)<>]+/g) || [];
@@ -806,7 +806,7 @@ test("replay: no forbidden fields or giveaways in the published runs", () => {
 
 
 function publicTextFiles() {
-  const roots = ["index.html", "README.md", "NOTICE", "MIRROR.md", "data/runs.js"];
+  const roots = ["index.html", "architecture.html", "README.md", "NOTICE", "MIRROR.md", "data/runs.js"];
   const walk = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((x) =>
     x.isDirectory() ? walk(d + "/" + x.name) : /\.(md|js|html)$/.test(x.name) ? [d + "/" + x.name] : []);
   return roots.concat(walk("docs"), walk("js"));
@@ -1239,7 +1239,7 @@ test("licence note: the code licence covers no data, and each data source has it
 });
 
 test("pre-read: the invented goal example's fingerprint is the real hash of the goal shown, and the approval quotes it", () => {
-  const html = read("index.html");
+  const html = read("architecture.html");
   const unescape = (x) => x.replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
   const goal = unescape(/<pre id="goal-example-text">([\s\S]*?)<\/pre>/.exec(html)[1]);
   const fp = /<code id="goal-example-fp">([0-9a-f]+)<\/code>/.exec(html)[1];
@@ -1312,7 +1312,7 @@ test("replay: the page inserts text only, never HTML", () => {
 const { loadPage } = require(path.join(__dirname, "fake-dom.js"));
 // Each page's tabs, and each tab's own disclosure: shown in its own panel only.
 const PAGES = {
-  "index.html": {
+  "architecture.html": {
     decide: "Illustrative teaching ladder: fixed examples, not a live router",
     tiers: "The actor badges used on the run page; no model is called here",
     approval: "Explanation only: nothing in this tab runs",
@@ -1326,10 +1326,10 @@ const PAGES = {
     impact: "An illustration built from public methods and openly licensed data: not the private model and not a forecast",
   },
 };
-const DISCLOSURE = Object.assign({}, PAGES["index.html"], PAGES["examples.html"]);
+const DISCLOSURE = Object.assign({}, PAGES["architecture.html"], PAGES["examples.html"]);
 
 test("page: every tab on the pre-read and the examples page shows its own disclosure inside its own panel, and only that panel", async () => {
-  const names = { "index.html": ["1. Who decides", "2. Model tiers", "3. Approving the goal", "4. Checks", "5. Unresolved", "6. The whole system"],
+  const names = { "architecture.html": ["1. Who decides", "2. Model tiers", "3. Approving the goal", "4. Checks", "5. Unresolved", "6. The whole system"],
     "examples.html": ["Maize comparison", "Index cover and basis risk", "Toy economic impact"] };
   for (const page of Object.keys(PAGES)) {
     const D = PAGES[page], ids = Object.keys(D);
@@ -1353,10 +1353,10 @@ test("page: every tab on the pre-read and the examples page shows its own disclo
 });
 
 test("pre-read: it ends by sending the reader to the run, and the run page links back", async () => {
-  const html = read("index.html"), runs = read("runs.html");
+  const html = read("architecture.html"), runs = read("runs.html");
   assert(/<a id="watch-run" href="runs\.html">Now watch a run →<\/a>/.test(html), "a clear link to the run page");
   assert(html.lastIndexOf('id="watch-run"') > html.lastIndexOf('role="tabpanel"'), "after the last tab");
-  assert(/<a class="rn-back" href="index\.html">New here\? Read the pre-read<\/a>/.test(runs), "the run page links back to the pre-read");
+  assert(/<a class="rn-back" href="architecture\.html">New here\? Read the pre-read<\/a>/.test(runs), "the run page links back to the pre-read");
   assert(!/tab-maize|tab-impact|maize\.js|impact\.js/.test(html), "the worked examples are not part of the pre-read");
   assert(/href="examples\.html"/.test(html), "but they stay one link away");
   // The tiers tab lists the run page's own actors, from the same source.
@@ -1648,7 +1648,7 @@ test("page: the maize tab opens first on the examples page, with its disclosures
 // Selected paths: the referee sits on the goal-fidelity check only; field extraction and evidence support have none.
 // The proposal is not implemented, so it is explained in the docs, not on the pages a reader follows a run with.
 const PATH_SURFACES = ["docs/README.md", "docs/vision.md"];
-const HTML_PAGES = ["index.html", "runs.html", "examples.html"];
+const HTML_PAGES = ["architecture.html", "runs.html", "examples.html"];
 const REFEREE_QUALITY_CLAIM = /referee[^.]{0,120}\b(proves?|proven|guarantees?|guaranteed|improves? accuracy|improved accuracy)\b|\b(proves?|proven|guarantees?|guaranteed|improves? accuracy|improved accuracy)\b[^.]{0,120}referee/i;
 const REFEREE_POWER_CLAIM = /referee[^.]{0,120}\b(safeguards?|gates?|gated|gating|blocks?|blocked|blocking|enforces?)\b|\b(safeguards?|gates?|gated|gating|blocks?|blocked|blocking|enforces?)\b[^.]{0,120}referee/i;
 const proposedSection = (html) => { const a = html.indexOf('class="proposed-checks"'); return a < 0 ? "" : html.slice(a, html.indexOf("</section>", a)); };
@@ -1700,7 +1700,7 @@ test("selected paths: no quality claim for the referee in public text", () => {
   assert(!REFEREE_QUALITY_CLAIM.test("Passing the referee's checks is not proof of a good outcome."), "control: a disclaimer is not a claim");
   assert(REFEREE_POWER_CLAIM.test("the referee is a safeguard") && REFEREE_POWER_CLAIM.test("a gate run by the referee") && REFEREE_POWER_CLAIM.test("the referee blocks the step"), "control: safeguard, gate, blocks near referee");
   assert(!REFEREE_POWER_CLAIM.test("The plan gate refuses it. The referee is advisory."), "control: a gate in another sentence is not near the referee");
-  const files = ["index.html", "runs.html", "examples.html", "README.md", "docs/README.md", "docs/vision.md", "docs/packs.md", "js/maize.js", "js/replay.js", "js/tiers.js"];
+  const files = ["index.html", "architecture.html", "runs.html", "examples.html", "README.md", "docs/README.md", "docs/vision.md", "docs/packs.md", "js/maize.js", "js/replay.js", "js/tiers.js"];
   for (const f of files) {
     const t = read(f).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     const m = t.match(REFEREE_QUALITY_CLAIM);

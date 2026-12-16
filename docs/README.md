@@ -1,11 +1,15 @@
-# How Fenek works: the explainer
+# Explore FENEK
+
+[Purpose, users and examples](../index.html) · [Question gallery](../gallery/index.html) · [Public packages](distribution.md)
+
+## How Fenek works: the explainer
 
 Fenek is a controlled agentic workflow for scientific questions. A person asks a question; language models
 help turn it into a goal and a plan; deterministic code runs the science, checks it, recomputes it and decides
 whether it may be released. The design aim is that no model output, however fluent, can by itself cause a
 calculation to run, a number to change, or a result to be released.
 
-This folder explains the parts. The site has three pages: [`index.html`](../index.html), a six-tab pre-read
+This folder explains the parts. The site starts with a [purpose and examples page](../index.html) and a [question gallery](../gallery/index.html). Its technical walkthrough includes [`architecture.html`](../architecture.html), a six-tab pre-read
 (it includes a scripted what-if fault simulator); [`runs.html`](../runs.html), a step-by-step playback of four
 historical recorded runs; and [`examples.html`](../examples.html), worked examples on synthetic inputs. The
 playback displays saved records; the examples compute on synthetic inputs. Optional live requests apply only to

@@ -163,7 +163,7 @@ const settle = async (n) => { for (let i = 0; i < (n || 8); i++) await new Promi
 // options.before(ctx, src) may patch the context before each script runs.
 async function loadPage(root, options) {
   const opts = options || {};
-  const page = opts.page || "index.html";
+  const page = opts.page || "architecture.html";
   const html = fs.readFileSync(path.join(root, page), "utf8");
   const doc = new FDocument();
   parseHtml(doc, html);
