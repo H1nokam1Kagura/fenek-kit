@@ -1,0 +1,41 @@
+{
+  "name": "@fenek/replay",
+  "version": "0.1.0",
+  "description": "Offline replay and integrity checking of public FENEK recorded-run artifacts",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "fenek-replay": "bin/cli.mjs"
+  },
+  "exports": "./src/index.mjs",
+  "files": [
+    "bin/",
+    "src/",
+    "assets/",
+    "bundle.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/H1nokam1Kagura/fenek-kit.git",
+    "directory": "packages/fenek-replay"
+  },
+  "homepage": "https://h1nokam1kagura.github.io/fenek-kit/",
+  "keywords": [
+    "fenek",
+    "replay",
+    "provenance",
+    "meteorology",
+    "rainfall"
+  ],
+  "scripts": {
+    "test": "node --test test/replay.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
