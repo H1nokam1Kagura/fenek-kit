@@ -445,3 +445,5 @@ record author. This prototype is not for operational decisions.
 ## Installable recorded replay
 
 The small [fenek-met package](packages/fenek-met/README.md) exports an offline replay of the public Kenya short-rains run: saved map, recorded stages, comparison and provenance. It does not run the private engine or invent answers for new parameters.
+
+See [public replay distribution and installation](docs/distribution.md#installable-recorded-replay) for the Python release and Rust/Node sources.

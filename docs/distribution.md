@@ -14,7 +14,7 @@ a public executable package. This page is the public naming reference.
 | Name | Intended domain | Public distribution status as checked 16 December 2026 |
 |---|---|---|
 | FENEK | Shared evidence-traced workflow machinery | `fenek` on PyPI is a 0.0.0 placeholder, not the engine. |
-| FENEK.met | Meteorological workflows | No public `fenek-met` PyPI project found; kit examples do not install the pack. |
+| FENEK.met | Meteorological workflows | [`fenek-met` 0.1.0 on PyPI](https://pypi.org/project/fenek-met/0.1.0/) replays a public recorded run; it is not the private meteorology pack. |
 | FENEK.geo | Geospatial workflows | `fenek-geo` on PyPI is a 0.0.0 placeholder. |
 | FENEK.ag | Agricultural workflows | `fenek-ag` on PyPI is a 0.0.0 placeholder. |
 | FENEK.fin | Financial workflows | `fenek-fin` on PyPI is a 0.0.0 placeholder. |
@@ -34,6 +34,30 @@ useful approved functionality and link back to their public source.
 Clone this repository, or download a tagged snapshot when available, then open `index.html` in a browser.
 Recorded examples work without credentials. Optional live mode has separate
 access and data-sharing requirements described in the main README.
+
+## Installable recorded replay
+
+The public replay packages preserve a real saved map, recorded workflow stages,
+source attribution and limitations. They do not execute the private engine or
+invent predictions for new parameters.
+
+- **Python:** [fenek-met 0.1.0](https://pypi.org/project/fenek-met/0.1.0/),
+  [source and usage](../packages/fenek-met/README.md).
+- **Rust:** [fenek crate source and usage](../crates/fenek/README.md).
+  Registry publication is pending; source packaging and installed CLI checks pass in CI.
+- **Node:** [@fenek/replay source and usage](../packages/fenek-replay/README.md).
+  The `@fenek` npm organization is established; package publication is pending.
+
+For the published Python package:
+
+```sh
+python -m pip install fenek-met==0.1.0
+python -m fenek_met replay kenya-short-rains --output ./kenya-replay
+```
+
+Open `kenya-replay/report.html`. The module invocation also works on Windows hosts
+that restrict newly generated console launchers. The same public artifact bundle
+underlies the Rust and Node sources; each ecosystem has its own package version.
 
 ## Registry ownership and future packages
 
