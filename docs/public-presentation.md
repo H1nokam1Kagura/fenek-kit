@@ -16,7 +16,7 @@ Recorded does not mean independently validated. Synthetic maize finance remains 
 
 ## HF deployment
 
-`spaces/gallery/` versions the wrapper HTML, stylesheet and Space README. Deploy these three files over the existing `fenek-kit/gallery` Space. Preserve its published report.html, record.json, manifest.json, LICENSE, NOTICE and public-footprint.md/json. The wrapper refers to these existing assets; this source subdirectory is not a standalone replay bundle.
+`spaces/gallery/` versions the wrapper HTML, stylesheet, exact saved-map preview and Space README. Deploy these four files over the existing `fenek-kit/gallery` Space. Preserve its published report.html, record.json, manifest.json, LICENSE, NOTICE and public-footprint.md/json. The wrapper refers to these existing assets; this source subdirectory is not a standalone replay bundle.
 
 ## Platform descriptions
 

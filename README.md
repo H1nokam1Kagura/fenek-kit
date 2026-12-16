@@ -8,14 +8,14 @@ kit: recorded examples, synthetic teaching tools, design documentation and small
 replay packages. The full implementation is private.
 
 **[Start with the examples](https://h1nokam1kagura.github.io/fenek-kit/)** ·
-[Browse nine questions](gallery/index.html) · [How it works](architecture.html)
+[Browse nine questions](https://h1nokam1kagura.github.io/fenek-kit/gallery/index.html) · [How it works](https://h1nokam1kagura.github.io/fenek-kit/architecture.html)
 
 | Your job | Start here | What to inspect |
 |---|---|---|
-| Assess a rainy season | [Kenya rainfall onset](gallery/kenya-short-rains.html) | Saved map, onset definitions and missing-data treatment |
-| Assess livestock weather exposure | [Nakuru cattle heat](gallery/nakuru-cattle-heat.html) | Forecast-member shares over eligible cattle areas; not animal impacts |
-| Evaluate a forecast | [Kenya rainfall verification](gallery/kenya-forecast-verification.html) | Hits, misses and false alarms for one forecast and study region |
-| Evaluate a workflow or contribute a component | [Architecture walkthrough](architecture.html) | Inputs, tool contracts, checks and unresolved outcomes |
+| Assess a rainy season | [Kenya rainfall onset](https://h1nokam1kagura.github.io/fenek-kit/gallery/kenya-short-rains.html) | Saved map, onset definitions and missing-data treatment |
+| Assess livestock weather exposure | [Nakuru cattle heat](https://h1nokam1kagura.github.io/fenek-kit/gallery/nakuru-cattle-heat.html) | Forecast-member shares over eligible cattle areas; not animal impacts |
+| Evaluate a forecast | [Kenya rainfall verification](https://h1nokam1kagura.github.io/fenek-kit/gallery/kenya-forecast-verification.html) | Hits, misses and false alarms for one forecast and study region |
+| Evaluate a workflow or contribute a component | [Architecture walkthrough](https://h1nokam1kagura.github.io/fenek-kit/architecture.html) | Inputs, tool contracts, checks and unresolved outcomes |
 
 ## Try the public replay
 
@@ -33,7 +33,7 @@ and the output you need. [Open a scoped issue](https://github.com/H1nokam1Kagura
 or read [implementation access](MIRROR.md). Do not include private data or credentials.
 
 Recorded examples are not independently validated operational advice. Synthetic
-maize and finance demonstrations are [labelled separately](examples.html).
+maize and finance demonstrations are [labelled separately](https://h1nokam1kagura.github.io/fenek-kit/examples.html).
 [Public project directory](docs/public-footprint.md) · [Citation](CITATION.cff) ·
 [Data attribution](NOTICE).
 
@@ -441,7 +441,7 @@ tracing, which are results computed from the sources above.
 
 ## Kenya short-rains workflow replay
 
-The homepage links to [a recorded Kenya short-rains workflow](gallery/kenya-short-rains.html).
+The homepage links to [a recorded Kenya short-rains workflow](https://h1nokam1kagura.github.io/fenek-kit/gallery/kenya-short-rains.html).
 This self-contained page has 13 grouped steps, the saved map and a downloadable
 [sanitised replay record](gallery/kenya-short-rains.json). It runs from local files without
 an API key, a server or a model call; its content security policy blocks network connections.
@@ -454,7 +454,7 @@ record author. This prototype is not for operational decisions.
 
 ## Recipe gallery
 
-[Start with a question](gallery/index.html): nine questions, each with one canonical recorded example: rainfall onset, dry spells, livestock heat, maize finance, soil moisture, forecast verification, maize maturity, heavy rain and false starts. See [settings and replay limits](docs/recipe-gallery.md).
+[Start with a question](https://h1nokam1kagura.github.io/fenek-kit/gallery/index.html): nine questions, each with one canonical recorded example: rainfall onset, dry spells, livestock heat, maize finance, soil moisture, forecast verification, maize maturity, heavy rain and false starts. See [settings and replay limits](docs/recipe-gallery.md).
 
 ## Installable recorded replay
 
