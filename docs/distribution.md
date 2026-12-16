@@ -35,42 +35,24 @@ Download a release or clone this repository, then open `index.html` in a browser
 Recorded examples work without credentials. Optional live mode has separate
 access and data-sharing requirements described in the main README.
 
-For serving the site locally, a container is built from the same public source by
-the release workflow and published under the repository owner's GitHub namespace:
-
-```sh
-docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/h1nokam1kagura/fenek-kit:0.1.1
-```
-
-Open `http://localhost:8080`. The image serves static public files only; it does not
-run the private engine or fetch new scientific results. Use the release's immutable
-image digest when reproducibility matters. Availability is established by a successful
-release workflow and an anonymous pull check; the README is not proof that an image
-was published or is publicly accessible. Images currently target Linux amd64.
-
-New GHCR packages initially have private visibility. Until the package owner enables
-public access in GitHub's package settings, download `fenek-kit-linux-amd64.tar.gz`
-and `SHA256SUMS` from the public release. Verify the archive checksum, then run:
-
-```sh
-docker load -i fenek-kit-linux-amd64.tar.gz
-docker run --rm -p 127.0.0.1:8080:8080 fenek-kit:0.1.1
-```
-
-This release-asset route does not require a GHCR login. The static source archive
-remains an alternative for users who do not use Docker.
-
 ## Registry ownership and future packages
 
-GitHub repositories, GHCR images, npm scopes, Hugging Face organizations and PyPI
+GitHub repositories, GHCR images, npm scopes, Rust crates, Hugging Face organizations and PyPI
 projects have distinct ownership systems. Owning one does not reserve the others.
-For this kit, use `H1nokam1Kagura/fenek-kit` and
-`ghcr.io/h1nokam1kagura/fenek-kit`; future domain artifacts can use the same controlled
+For this kit, use `H1nokam1Kagura/fenek-kit`; future domain artifacts can use the same controlled
 GitHub owner namespace without creating empty repositories for every name.
 
 Additional npm/Hugging Face accounts or an official MCP Registry entry should serve
 an actual maintained package, model, dataset, Space or MCP server. This static kit
 is not an MCP server. No such registrations are implied by this page.
+
+Rust's crates.io uses a global crate-name registry. Its current policy permits
+limited reservations for a genuine project, but not prolonged name squatting
+without functionality, purpose or significant development. Check the
+[current crates.io policy](https://crates.io/policies) before publishing a crate.
+An available-looking name is not a claimed name. Repository links and citation
+metadata establish this project's public identity, not exclusive ownership of
+the word FENEK across unrelated services.
 
 ## Citation and support
 
@@ -78,3 +60,4 @@ Use [CITATION.cff](../CITATION.cff) and include the release version or commit.
 Preserve [LICENSE](../LICENSE) and [NOTICE](../NOTICE), including separate data terms.
 Report public-kit problems through [GitHub issues](https://github.com/H1nokam1Kagura/fenek-kit/issues).
 Do not attach credentials, personal data or private implementation material.
+

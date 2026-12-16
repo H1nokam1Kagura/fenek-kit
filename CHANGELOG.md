@@ -3,7 +3,7 @@
 ## 0.1.1 — 2026-12-16
 
 - Add public citation metadata and a canonical domain-family/distribution guide.
-- Add a static public-kit container and GitHub test/release workflow.
+- Add a read-only GitHub workflow running the existing public-kit tests.
 - Keep code/data license distinctions and private implementation access explicit.
 - Scientific models and recorded numerical results are unchanged.
 

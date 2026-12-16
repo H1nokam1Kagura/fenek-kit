@@ -5,7 +5,7 @@ and supporting evidence can be evaluated.** This public kit illustrates that app
 it does not run the full implementation. Start here for the intended users, a proposed
 evaluation task and the access required, then explore the recorded examples below.
 
-For versioned downloads, container instructions, citation and the `.met`, `.geo`,
+For public links, citation and the `.met`, `.geo`,
 `.ag`, `.fin` and `.impact` naming/status map, see
 [Public identity and distribution](docs/distribution.md).
 
