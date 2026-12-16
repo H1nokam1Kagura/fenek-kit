@@ -4,7 +4,7 @@ type: software
 title: "FENEK Kit: evidence-traced scientific workflow illustrations"
 authors:
   - name: "FENEK Kit contributors"
-version: 0.1.1
+version: 0.1.2
 date-released: 2026-12-16
 url: "https://h1nokam1kagura.github.io/fenek-kit/"
 repository-code: "https://github.com/H1nokam1Kagura/fenek-kit"
