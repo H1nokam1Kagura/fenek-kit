@@ -1,0 +1,24 @@
+name: Published Rust replay smoke
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  registry-consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install exact published version from crates.io
+        run: cargo install fenek --version 0.1.0 --locked --root /tmp/fenek-registry
+      - name: Replay and verify the installed package
+        run: |
+          /tmp/fenek-registry/bin/fenek replay kenya-short-rains --output /tmp/fenek-registry-output
+          /tmp/fenek-registry/bin/fenek verify /tmp/fenek-registry-output
+      - name: Check identity against the reviewed public artifacts
+        working-directory: /tmp/fenek-registry-output
+        run: |
+          echo '509120f5deea203d8387022e70e89f2637888334ebca324a60b65d5841974c3a  report.html' | sha256sum --check
+          echo '191f3fc32fe3df4bb56d6475432b59812f5f3c077d861b618ca1dc5526791865  record.json' | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fenek-0.1.0-registry-replay
+          path: /tmp/fenek-registry-output
+          retention-days: 7
