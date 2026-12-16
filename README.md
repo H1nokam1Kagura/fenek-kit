@@ -441,3 +441,7 @@ record author. This prototype is not for operational decisions.
 ## Recipe gallery
 
 [Start with a question](gallery/index.html): nine questions, each with one canonical recorded example: rainfall onset, dry spells, livestock heat, maize finance, soil moisture, forecast verification, maize maturity, heavy rain and false starts. See [settings and replay limits](docs/recipe-gallery.md).
+
+## Installable recorded replay
+
+The small [fenek-met package](packages/fenek-met/README.md) exports an offline replay of the public Kenya short-rains run: saved map, recorded stages, comparison and provenance. It does not run the private engine or invent answers for new parameters.

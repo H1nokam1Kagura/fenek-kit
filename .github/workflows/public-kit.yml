@@ -16,3 +16,16 @@ jobs:
           node-version: '22'
       - run: node tests/run.js
       - run: node tests/gallery-links.js
+  replay:
+    name: Installed Python replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m pip install build
+      - run: python -m build packages/fenek-met
+      - run: python -m pip install packages/fenek-met/dist/*.whl
+      - run: python -m unittest discover -s packages/fenek-met/tests
+      - run: fenek-met verify

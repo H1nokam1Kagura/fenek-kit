@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fenek-met"
+version = "0.1.0"
+description = "Offline replay of public FENEK meteorology run artifacts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{name = "FENEK Kit contributors"}]
+keywords = ["fenek", "meteorology", "provenance", "replay", "rainfall"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Atmospheric Science"]
+
+[project.urls]
+Homepage = "https://h1nokam1kagura.github.io/fenek-kit/"
+Repository = "https://github.com/H1nokam1Kagura/fenek-kit"
+Gallery = "https://h1nokam1kagura.github.io/fenek-kit/gallery/kenya-short-rains.html"
+Issues = "https://github.com/H1nokam1Kagura/fenek-kit/issues"
+
+[project.scripts]
+fenek-met = "fenek_met.cli:main"
+
+[tool.setuptools.package-data]
+fenek_met = ["artifacts/*"]
