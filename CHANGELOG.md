@@ -10,4 +10,4 @@
 ## 0.1.0
 
 Existing public interactive kit, recorded workflow examples and recipe gallery.
-This version was documented in MIRROR.md before GitHub release tags were introduced.
+This version was documented in MIRROR.md without a corresponding GitHub release tag.

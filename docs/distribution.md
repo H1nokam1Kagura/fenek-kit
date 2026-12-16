@@ -2,7 +2,7 @@
 
 The canonical public source is [FENEK Kit on GitHub](https://github.com/H1nokam1Kagura/fenek-kit).
 The [published site](https://h1nokam1kagura.github.io/fenek-kit/) illustrates FENEK's approach;
-the [release archive](https://github.com/H1nokam1Kagura/fenek-kit/releases) supplies versioned snapshots.
+the [release page](https://github.com/H1nokam1Kagura/fenek-kit/releases) is the place to check for tagged snapshots.
 The public kit and the private implementation have separate versions and access requirements.
 See [MIRROR.md](../MIRROR.md) for implementation access.
 
@@ -19,7 +19,7 @@ a public executable package. This page is the public naming reference.
 | FENEK.ag | Agricultural workflows | `fenek-ag` on PyPI is a 0.0.0 placeholder. |
 | FENEK.fin | Financial workflows | `fenek-fin` on PyPI is a 0.0.0 placeholder. |
 | FENEK.impact | Impact modeling and portfolio scenarios | Proposed extension; no public `fenek-impact` PyPI project found. |
-| FENEK Kit | This public explainer and recorded examples | GitHub source, Pages and versioned public-kit releases. No public `fenek-kit` PyPI project found. |
+| FENEK Kit | This public explainer and recorded examples | GitHub source and Pages; check the release page for tagged snapshots. No public `fenek-kit` PyPI project found. |
 
 PyPI normalizes dots, underscores and hyphens, so `fenek.met` and `fenek-met`
 refer to the same distribution name. Python import paths are a separate concern.
@@ -31,7 +31,7 @@ useful approved functionality and link back to their public source.
 
 ## Run the public kit
 
-Download a release or clone this repository, then open `index.html` in a browser.
+Clone this repository, or download a tagged snapshot when available, then open `index.html` in a browser.
 Recorded examples work without credentials. Optional live mode has separate
 access and data-sharing requirements described in the main README.
 
