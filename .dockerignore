@@ -1,0 +1,17 @@
+*
+!Dockerfile
+!index.html
+!examples.html
+!runs.html
+!css/**
+!js/**
+!data/**
+!gallery/**
+!img/**
+!docs/**
+!README.md
+!MIRROR.md
+!LICENSE
+!NOTICE
+!CITATION.cff
+!CHANGELOG.md

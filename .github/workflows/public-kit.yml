@@ -1,0 +1,69 @@
+name: Public kit
+on:
+  pull_request:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: Public kit validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/run.js
+      - run: node tests/gallery-links.js
+      - name: Build and exercise public container
+        run: |
+          docker build -t fenek-kit:check .
+          docker run -d --name fenek-kit-check -p 127.0.0.1:8080:8080 fenek-kit:check
+          trap 'docker logs fenek-kit-check; docker rm -f fenek-kit-check' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8080/ -o /tmp/index.html
+          cmp index.html /tmp/index.html
+          for path in NOTICE LICENSE CITATION.cff docs/distribution.md gallery/index.html gallery/kenya-short-rains.json; do
+            curl --fail "http://127.0.0.1:8080/$path" -o /tmp/public-kit-file
+            cmp "$path" /tmp/public-kit-file
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/.git/config)" = 404
+  publish:
+    name: Publish public kit image
+    if: github.event_name == 'release'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ghcr.io/h1nokam1kagura/fenek-kit
+          tags: |
+            type=semver,pattern={{version}}
+            type=sha
+      - uses: docker/build-push-action@v6
+        id: build
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: mode=max
+          sbom: true
+      - name: Record immutable artifact
+        env:
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+        run: echo "Published ghcr.io/h1nokam1kagura/fenek-kit@$IMAGE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
