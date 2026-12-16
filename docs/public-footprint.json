@@ -56,6 +56,13 @@
       "name": "FENEK Run Gallery",
       "url": "https://fenek-kit-gallery.static.hf.space/",
       "status": "Public recorded-run gallery"
+    },
+    {
+      "service": "Zenodo",
+      "name": "FENEK Kit v0.1.2",
+      "url": "https://doi.org/10.5281/zenodo.25306492",
+      "status": "Archived public release; checksum verified",
+      "concept_doi": "10.5281/zenodo.25306491"
     }
   ],
   "domain_names": [
