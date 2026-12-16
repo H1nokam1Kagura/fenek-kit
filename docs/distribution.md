@@ -43,8 +43,10 @@ invent predictions for new parameters.
 
 - **Python:** [fenek-met 0.1.0](https://pypi.org/project/fenek-met/0.1.0/),
   [source and usage](../packages/fenek-met/README.md).
-- **Rust:** [fenek crate source and usage](../crates/fenek/README.md).
-  Registry publication is pending; source packaging and installed CLI checks pass in CI.
+- **Rust:** [fenek 0.1.0 on crates.io](https://crates.io/crates/fenek/0.1.0),
+  [source and usage](../crates/fenek/README.md). A fresh registry installation, replay
+  and exact report/record hashes were verified on Linux; Windows build-helper execution
+  was denied on the release host and is not claimed verified.
 - **Node:** [@fenek/replay source and usage](../packages/fenek-replay/README.md).
   The `@fenek` npm organization is established; package publication is pending.
 
