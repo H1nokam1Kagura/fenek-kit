@@ -3,7 +3,7 @@ Copyright 2026 H1nokam1Kagura
 
 The code in this repository is licensed under the Apache License, Version 2.0 (LICENSE).
 
-This repository has no runtime or test dependencies beyond a web browser and, for the tests, Node.js. It contains
+The static gallery requires a web browser and its tests use Node.js. The optional public replay package requires Python 3.10 or newer and has no runtime dependencies. This repository contains
 one piece of third-party-derived code, CREAMpy (below); otherwise the code is original.
 
 The Apache License covers the code only, not data.
