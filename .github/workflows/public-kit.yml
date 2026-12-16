@@ -39,3 +39,16 @@ jobs:
       - run: cargo install --locked --path crates/fenek --root /tmp/fenek-installed
       - run: /tmp/fenek-installed/bin/fenek replay kenya-short-rains --output /tmp/fenek-replay
       - run: /tmp/fenek-installed/bin/fenek verify /tmp/fenek-replay
+  node-replay:
+    name: Installed npm replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test packages/fenek-replay/test/replay.test.mjs
+      - run: npm pack ./packages/fenek-replay --pack-destination /tmp
+      - run: npm install --prefix /tmp/fenek-node /tmp/fenek-replay-0.1.0.tgz --ignore-scripts --no-audit --no-fund
+      - run: /tmp/fenek-node/node_modules/.bin/fenek-replay replay kenya-short-rains --output /tmp/fenek-node-replay
+      - run: /tmp/fenek-node/node_modules/.bin/fenek-replay verify /tmp/fenek-node-replay
