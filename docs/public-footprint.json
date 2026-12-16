@@ -1,0 +1,69 @@
+{
+  "as_of": "2026-12-16",
+  "canonical_source": "https://github.com/H1nokam1Kagura/fenek-kit",
+  "purpose": "Public FENEK footprint and discoverability directory",
+  "entries": [
+    {
+      "service": "GitHub",
+      "name": "H1nokam1Kagura/fenek-kit",
+      "url": "https://github.com/H1nokam1Kagura/fenek-kit",
+      "status": "Canonical public source"
+    },
+    {
+      "service": "Website",
+      "name": "FENEK Kit",
+      "url": "https://h1nokam1kagura.github.io/fenek-kit/",
+      "status": "Public explainer and gallery"
+    },
+    {
+      "service": "PyPI",
+      "name": "fenek-met",
+      "url": "https://pypi.org/project/fenek-met/0.1.0/",
+      "status": "Published 0.1.0; recorded-run replay"
+    },
+    {
+      "service": "crates.io",
+      "name": "fenek",
+      "url": "https://crates.io/crates/fenek/0.1.0",
+      "status": "Published 0.1.0; Rust replay"
+    },
+    {
+      "service": "npm organization",
+      "name": "@fenek",
+      "url": "https://www.npmjs.com/org/fenek",
+      "status": "Established organization"
+    },
+    {
+      "service": "npm package",
+      "name": "@fenek/replay",
+      "url": "https://www.npmjs.com/package/@fenek/replay",
+      "status": "Published 0.1.0; Node replay"
+    },
+    {
+      "service": "Hugging Face organization",
+      "name": "fenek-kit",
+      "url": "https://huggingface.co/fenek-kit",
+      "status": "Established organization"
+    },
+    {
+      "service": "Hugging Face Space",
+      "name": "fenek-kit/gallery",
+      "url": "https://huggingface.co/spaces/fenek-kit/gallery",
+      "status": "Public Static Space; deployed gallery"
+    },
+    {
+      "service": "Live Space app",
+      "name": "FENEK Run Gallery",
+      "url": "https://fenek-kit-gallery.static.hf.space/",
+      "status": "Public recorded-run gallery"
+    }
+  ],
+  "domain_names": [
+    "FENEK.met",
+    "FENEK.geo",
+    "FENEK.ag",
+    "FENEK.fin",
+    "FENEK.impact"
+  ],
+  "limits": "Domain names do not imply public package availability. Replay packages expose approved public recorded artifacts, not the private engine. Registry ownership is service-specific."
+}

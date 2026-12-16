@@ -8,6 +8,7 @@ evaluation task and the access required, then explore the recorded examples belo
 For public links, citation and the `.met`, `.geo`,
 `.ag`, `.fin` and `.impact` naming/status map, see
 [Public identity and distribution](docs/distribution.md).
+The [public footprint directory](docs/public-footprint.md) lists our GitHub, PyPI, crates.io, npm and Hugging Face homes.
 
 ## Who FENEK is for
 
