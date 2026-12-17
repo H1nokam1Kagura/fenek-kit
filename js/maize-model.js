@@ -123,6 +123,10 @@
     bounded(input.rainThresholdMm, "rainThresholdMm"); bounded(input.soilThreshold, "soilThreshold", 1);
     bounded(input.premium, "premium"); bounded(input.payout, "payout");
     let totalRainMm = 0, validRainDays = 0, validSoilDays = 0, streak = 0, longest = 0;
+    // The supplied rainfall series is in hundredths of a millimetre. Sum those
+    // units exactly when possible so equality keeps its contractual meaning.
+    // Preserve the original precision for other callers with finer input data.
+    let rainHundredths = 0;
     const missingDays = [], drought = input.kind === "drought";
     for (let i = startIndex; i <= endIndex; i++) {
       const day = input.daily[i];
@@ -132,6 +136,11 @@
       if (rainMissing || soilMissing) missingDays.push(i);
       if (!rainMissing) {
         totalRainMm += bounded(rain, "precipMm at " + i); validRainDays++;
+        if (rainHundredths !== null) {
+          const units = Math.round(rain * 100);
+          rainHundredths = units / 100 === rain && Number.isSafeInteger(rainHundredths + units)
+            ? rainHundredths + units : null;
+        }
         if (!Number.isFinite(totalRainMm)) throw new RangeError("rainfall sum overflow");
       }
       if (soilMissing) { streak = 0; continue; }
@@ -140,6 +149,7 @@
       streak = meets ? streak + 1 : 0; longest = Math.max(longest, streak);
     }
     const complete = missingDays.length === 0;
+    if (rainHundredths !== null) totalRainMm = rainHundredths / 100;
     const rainCondition = validRainDays === windowDays ? (drought ? totalRainMm <= input.rainThresholdMm : totalRainMm >= input.rainThresholdMm) : null;
     const soilCondition = validSoilDays === windowDays ? longest >= input.requiredConsecutiveDays : null;
     const triggered = complete ? rainCondition && soilCondition : null;
