@@ -1562,6 +1562,26 @@ test("maize: seasonal finance and index insurance (ported from the example's own
     ["loss_without_payout", "payout_without_loss", "unknown", "loss_and_payout"], "both basis-risk directions, and unknown without a loss observation");
 });
 
+test("maize: decimal rainfall exactly on either inclusive boundary pays", () => {
+  // Ordinary floating-point addition puts Nakuru just above 50 mm and Machakos just below 30 mm.
+  const season = (county) => MZ.indexDaily(mzCounty(county).years.find((y) => y.year === 2014));
+  const drought = Object.assign({}, MZ.PRESETS.drought, { daily: season("nakuru"),
+    window: { startIndex: 126, endIndex: 146 }, rainThresholdMm: 50, soilThreshold: 0.31 });
+  const wet = Object.assign({}, MZ.PRESETS.excessWetness, { daily: season("machakos"),
+    window: { startIndex: 91, endIndex: 104 }, rainThresholdMm: 30, soilThreshold: 0.16 });
+  for (const contract of [drought, wet]) {
+    const out = MZ.evaluateIndex(contract);
+    eq([out.observedIndex.totalRainMm, out.soilCondition, out.payoutAmount],
+      [contract.rainThresholdMm, true, contract.payout], contract.kind);
+    const delta = contract.kind === "drought" ? -0.001 : 0.001;
+    eq(MZ.evaluateIndex(Object.assign({}, contract, { rainThresholdMm: contract.rainThresholdMm + delta })).triggered,
+      false, "threshold just outside the boundary");
+  }
+  const fine = Object.assign({}, drought, { daily: [{ precipMm: 1.001, soilMoisture: 0.1 }],
+    window: { startIndex: 0, endIndex: 0 }, requiredConsecutiveDays: 1, rainThresholdMm: 1 });
+  eq(MZ.evaluateIndex(fine).triggered, false, "preserve finer input precision");
+});
+
 test("maize: one season reproduces the example's independent hand reconstruction", () => {
   // Trans Nzoia 2014, illustrative short variety, supplied yield 3.8 t/ha, default assumptions.
   const year = mzCounty("trans-nzoia").years[0];
